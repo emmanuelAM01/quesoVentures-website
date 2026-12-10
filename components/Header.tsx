@@ -108,7 +108,8 @@ export default function Header() {
       className={[
         "sticky top-0 z-50 w-full pt-3 px-3 sm:px-4 transition-all duration-200",
         // The open menu is on the page ground, so the bar follows it.
-        overDark && !mobileOpen ? "dark" : "",
+        // Always the dark pill (his call, 2026-12-10: no white bar), over light pages too.
+        !mobileOpen ? "dark" : "",
       ].join(" ")}
     >
       <div className="container mx-auto">

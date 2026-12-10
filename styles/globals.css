@@ -260,3 +260,15 @@
     transform: none;
   }
 }
+
+/* The tool names sliding past on the homepage (JoinNetwork). Two copies of
+   the row side by side, moved by half, so it loops without a seam. */
+@keyframes queso-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.queso-marquee { animation: queso-marquee 40s linear infinite; }
+.queso-marquee-reverse { animation: queso-marquee 46s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .queso-marquee, .queso-marquee-reverse { animation: none; }
+}

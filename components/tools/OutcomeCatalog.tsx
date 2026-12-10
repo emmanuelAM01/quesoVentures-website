@@ -220,7 +220,6 @@ function SetCard({
   const tools = pack.products
     .map((k) => productByKey(k))
     .filter(Boolean) as Product[];
-  const separately = tools.reduce((n, t) => n + (t.list ?? 0), 0);
   // Stretched across two or three columns: room for the tools themselves, fanned out.
   const wide = span !== "";
   const fan = tools.slice(0, 3);
@@ -289,11 +288,6 @@ function SetCard({
           <span className="text-lg font-light tabular-nums">
             ${pack.list}
             <span className="text-sm text-white/55"> / month</span>
-            {separately > pack.list && (
-              <span className="mt-1 block text-sm text-white/45 line-through">
-                ${separately} {CATALOG.bundle.separately}
-              </span>
-            )}
           </span>
           <span className="whitespace-nowrap text-[15px] font-semibold transition-transform group-hover:translate-x-1">
             {CATALOG.bundle.button} <span aria-hidden>→</span>

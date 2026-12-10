@@ -54,7 +54,7 @@ export default function NicheCtaButton({
       <button
         type="button"
         onClick={open}
-        className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-darkButton hover:bg-darkButtonHover px-8 py-4 text-lg font-semibold text-darkBG transition-colors"
+        className="w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap rounded-full bg-darkButton hover:bg-darkButtonHover px-7 py-3.5 text-base font-semibold text-darkBG transition-colors"
       >
         {label}
       </button>

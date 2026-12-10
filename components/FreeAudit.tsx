@@ -61,75 +61,46 @@ export default function FreeAuditSection({
   });
 
   return (
-    <section
-      ref={ref}
-      id="free-audit"
-      data-dark-section
-      className="relative flex min-h-[90svh] scroll-mt-16 items-end overflow-hidden bg-[#0B0D12]"
-    >
-      {image ? (
+    <section ref={ref} id="free-audit" className="container mx-auto scroll-mt-16 px-4 py-16 sm:py-24">
+      {/* A rounded card, not a full screen (his call, 2026-12-10): the words and the way forward side by side. */}
+      <div data-dark-section className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#0B0D12] shadow-[0_50px_100px_-50px_rgba(15,26,42,0.6)] dark:ring-1 dark:ring-white/10">
+        {image ? (
+          <div
+            className={`absolute inset-0 transition-transform duration-[2400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              seen ? "scale-100" : "scale-110"
+            }`}
+          >
+            <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" style={{ objectPosition: "center 72%" }} />
+          </div>
+        ) : (
+          <LavaLamp scrim={0.45} />
+        )}
         <div
-          className={`absolute inset-0 transition-transform duration-[2400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-            seen ? "scale-100" : "scale-110"
-          }`}
-        >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: "center 72%" }}
-          />
-        </div>
-      ) : (
-        <LavaLamp scrim={0.45} />
-      )}
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 32%, rgba(8,10,14,0.12) 65%, rgba(8,10,14,0.2) 100%)",
-        }}
-      />
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(100deg, rgba(8,10,14,0.88) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.3) 100%)" }}
+        />
 
-      <div className="relative w-full">
-        <div className="container mx-auto px-4 pb-20 pt-40 sm:pb-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="max-w-3xl" style={{ textShadow: "0 2px 30px rgba(0,0,0,0.45)" }}>
-              <h2
-                style={rise(150).style}
-                className={`${rise(150).className} text-5xl sm:text-6xl xl:text-7xl font-light leading-[1.02] tracking-tight text-balance text-white`}
-              >
-                {copy.heading}
-              </h2>
-              <span
-                aria-hidden
-                className="mt-8 block h-1 rounded-full transition-[width] duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-                style={{ width: seen ? "6rem" : "0rem", transitionDelay: "450ms", backgroundImage: houseGradient() }}
-              />
-              <p
-                style={rise(400).style}
-                className={`${rise(400).className} mt-8 max-w-2xl text-xl sm:text-2xl font-light leading-relaxed text-white/85`}
-              >
-                {copy.sub}
-              </p>
-              <div style={rise(600).style} className={`${rise(600).className} mt-10`}>
-                <NicheCtaButton
-                  from="free_audit"
-                  variant="arrow"
-                  tone="dark"
-                  message={copy.ctaPrefill}
-                  label={copy.cta}
-                />
-              </div>
-              {copy.reassurance && (
-                <p style={rise(700).style} className={`${rise(700).className} mt-6 text-base font-light text-white/60`}>
-                  {copy.reassurance}
-                </p>
-              )}
-            </div>
+        <div className="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:p-16">
+          <div style={{ textShadow: "0 2px 30px rgba(0,0,0,0.45)" }}>
+            <h2
+              style={rise(150).style}
+              className={`${rise(150).className} text-4xl font-light leading-[1.04] tracking-tight text-balance text-white sm:text-5xl xl:text-6xl`}
+            >
+              {copy.heading}
+            </h2>
+            <span
+              aria-hidden
+              className="mt-7 block h-1 rounded-full transition-[width] duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{ width: seen ? "6rem" : "0rem", transitionDelay: "450ms", backgroundImage: houseGradient() }}
+            />
+            <p style={rise(400).style} className={`${rise(400).className} mt-7 max-w-xl text-xl font-light leading-relaxed text-white/85 sm:text-2xl`}>
+              {copy.sub}
+            </p>
+          </div>
+          <div style={rise(600).style} className={`${rise(600).className} lg:justify-self-end`}>
+            <NicheCtaButton from="free_audit" variant="onDark" message={copy.ctaPrefill} label={copy.cta} />
+            {copy.reassurance && <p className="mt-4 text-base font-light text-white/60">{copy.reassurance}</p>}
           </div>
         </div>
       </div>

@@ -51,15 +51,13 @@ export const HOME = {
     "Taco Loco Truck",
   ],
 
-  /** Right under the hero. */
-  free: {
-    heading: "Start for free.",
-    points: [
-      "A free business audit. Where you show up on Google, on Maps and in AI answers.",
-      "Queso Forms. Quote requests, sign ups, anything. Every answer lands in one inbox.",
-      "No card needed.",
-    ],
+  /** Right under the hero. The tool names scrolling beside it come from components/catalog.ts. */
+  network: {
+    heading: "Join the Queso Network. It's free.",
+    line: "Get in, look around, and see what all the awesomeness is about.",
     button: "Get started for free",
+    /** The small line under the button. */
+    smallPrint: "No card needed. Your first business audit is on us.",
   },
 
   /** The banner under Start for free. Goes to the catalog page. */
@@ -98,7 +96,6 @@ export const CATALOG = {
   /** The card in each goal that has every tool in it together. */
   bundle: {
     together: "together",
-    separately: "separately",
     button: "Get the set",
   },
   /** What each tool card says on hover and for its button. */

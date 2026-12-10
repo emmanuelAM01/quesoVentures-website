@@ -25,9 +25,16 @@ export default function LavaLamp({
    * reads as coloured light moving across the scene rather than paint over it.
    */
   overlay = false,
+  /**
+   * Follow the site's light and dark mode: in light mode the blobs sit on the
+   * light ground under a light scrim (pastel paint, dark type on top); in dark
+   * mode it is the usual ink. Off, it is always the dark version.
+   */
+  themed = false,
 }: {
   scrim?: number;
   overlay?: boolean;
+  themed?: boolean;
 }) {
   const blob = overlay
     ? "queso-blob absolute rounded-full blur-3xl mix-blend-soft-light"
@@ -35,7 +42,7 @@ export default function LavaLamp({
 
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden">
-      {!overlay && <div className="absolute inset-0 bg-inkLight" />}
+      {!overlay && <div className={`absolute inset-0 ${themed ? "bg-lightBG dark:bg-inkLight" : "bg-inkLight"}`} />}
       <div
         className={`${blob} -top-1/4 -left-1/4 h-[70vmax] w-[70vmax] ${
           overlay ? "opacity-70" : "opacity-80"
@@ -82,6 +89,11 @@ export default function LavaLamp({
               frame, so there is no dark band left for them to sit in the way
               there is on a wide one. */}
           <div className="absolute inset-0 bg-black/25 sm:bg-black/10 lg:bg-transparent" />
+        </>
+      ) : themed ? (
+        <>
+          <div className="absolute inset-0 backdrop-blur-3xl dark:hidden" style={{ backgroundColor: `rgba(239,241,244,${Math.min(0.82, scrim + 0.2)})` }} />
+          <div className="absolute inset-0 hidden backdrop-blur-3xl dark:block" style={{ backgroundColor: `rgba(11,13,18,${scrim})` }} />
         </>
       ) : (
         <div

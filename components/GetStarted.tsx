@@ -245,7 +245,6 @@ function Menu({ onPick, onAsk }: { onPick: (key: string) => void; onAsk: () => v
     <div className="space-y-7 pt-2">
       {OUTCOMES.map((o) => {
         const pack = packFor(o.key);
-        const separately = pack ? pack.products.reduce((n, k) => n + (productByKey(k)?.list ?? 0), 0) : 0;
         return (
           <section key={o.key}>
             <p className="flex items-center gap-2.5 text-sm text-lightTextMuted dark:text-darkTextMuted">
@@ -266,9 +265,6 @@ function Menu({ onPick, onAsk }: { onPick: (key: string) => void; onAsk: () => v
                 <li>
                   <button type="button" onClick={() => onPick(`pack:${pack.key}`)} className={row}>
                     <span className={`${name} font-normal`}>{packCount(pack)} together</span>
-                    <span className="shrink-0 text-sm tabular-nums text-lightTextMuted line-through decoration-1 dark:text-darkTextMuted">
-                      ${separately}
-                    </span>
                     {price(pack.list)}
                     {caret}
                   </button>
