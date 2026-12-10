@@ -72,7 +72,6 @@ export const HOME = {
     subtitle: "Since you are probably wondering, here is some data.",
     /** Small line above the numbers. Only shows when there are numbers. */
     note: "The average Queso Ventures website client.",
-    websiteLink: "The Website",
     reportLink: "The full Report Card",
   },
 
@@ -109,7 +108,9 @@ export const CATALOG = {
 
   /** The band under the tools. */
   plan: {
-    name: "Or all of it. The Queso Plan.",
+    /** Centred on top of the card. */
+    lead: "Or all of it.",
+    name: "The Queso Plan.",
     perMonth: "/ month",
     points: [
       "Your website, built for you.",

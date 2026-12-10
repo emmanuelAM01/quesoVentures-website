@@ -687,16 +687,15 @@ export const PACKS: Pack[] = [
 ];
 
 /**
- * The tools that keep a page of their own. Everything else opens in the Get
- * Started panel, where the tool, its price and the way to get it are one
- * screen.
+ * No tool has a page of its own on the site anymore (his call, 2026-12-10):
+ * every tool opens in the Get Started panel, and nothing links to a tool page.
  *
- * The Website is the one you can try on the spot. The Queso Revenue System
- * page is what Plaid reviews, and the Customer Loyalty page is what Telnyx
- * reviews for the text program: neither moves or changes without checking
- * with them first.
+ * These two pages still exist, unlinked, only because outside reviewers use
+ * them: the Queso Revenue System page is what Plaid reviews, and the Customer
+ * Loyalty page is what Telnyx reviews for the text program. Neither moves,
+ * changes or goes away without checking with them first.
  */
-export const FULL_PAGE = new Set(["website", "queso-revenue-system", "customer-loyalty"]);
+export const FULL_PAGE = new Set(["queso-revenue-system", "customer-loyalty"]);
 export const hasFullPage = (p: { slug: string }) => FULL_PAGE.has(p.slug);
 
 export const outcomeBy = (key: OutcomeKey) => OUTCOMES.find((o) => o.key === key)!;

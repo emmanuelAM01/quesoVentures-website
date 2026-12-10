@@ -15,13 +15,13 @@ import {
 /**
  * The tools that keep a full page from the shared template. Today that is
  * Customer Loyalty alone, unchanged: it is the page Telnyx reviews for the
- * text program. The website and the Queso Revenue System have pages of their
- * own (static routes beside this one win).
+ * text program. The Queso Revenue System has a page of its own (static route
+ * beside this one wins). Both are unlinked; see FULL_PAGE.
  *
  * Every other tool has no page. Its address redirects to the home page with
  * the tool open in the Get Started panel (see redirects in next.config.js).
  */
-const OWN_ROUTE = new Set(["website", "queso-revenue-system"]);
+const OWN_ROUTE = new Set(["queso-revenue-system"]);
 const HERE = PRODUCTS.filter((p) => hasFullPage(p) && !OWN_ROUTE.has(p.slug));
 
 export function generateStaticParams() {

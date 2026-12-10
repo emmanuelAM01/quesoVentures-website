@@ -261,14 +261,14 @@
   }
 }
 
-/* The tool names sliding past on the homepage (JoinNetwork). Two copies of
-   the row side by side, moved by half, so it loops without a seam. */
-@keyframes queso-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* QuesoMark: the holes pulse in turn while a tile is working, or on hover. */
+.queso-mark-hole { transform-box: fill-box; transform-origin: center; }
+.queso-mark-on .queso-mark-hole,
+.group:hover .queso-mark .queso-mark-hole { animation: queso-hole 1.2s ease-in-out infinite; }
+@keyframes queso-hole {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(0.35); opacity: 0.35; }
 }
-.queso-marquee { animation: queso-marquee 40s linear infinite; }
-.queso-marquee-reverse { animation: queso-marquee 46s linear infinite reverse; }
 @media (prefers-reduced-motion: reduce) {
-  .queso-marquee, .queso-marquee-reverse { animation: none; }
+  .queso-mark-hole { animation: none !important; }
 }

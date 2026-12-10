@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import type { MetadataRoute } from "next";
-import { PRODUCTS, hasFullPage } from "components/catalog";
 
 const BASE = "https://www.quesoventures.com";
 
@@ -21,25 +20,6 @@ function sourceDate(routePath: string): Date {
   } catch {
     return new Date();
   }
-}
-
-/**
- * The tool pages share one template and one data file, so the catalogue's
- * own date is the honest one for all of them. The Website and the Revenue
- * System have pages of their own on top of it; whichever moved last wins.
- */
-function toolDate(slug: string): Date {
-  const data = path.join(process.cwd(), "components", "catalog.ts");
-  const own = path.join(process.cwd(), "app", "tools", slug, "page.tsx");
-  const dates = [data, own].map((f) => {
-    try {
-      return fs.statSync(f).mtime.getTime();
-    } catch {
-      return 0;
-    }
-  });
-  const latest = Math.max(...dates);
-  return latest ? new Date(latest) : new Date();
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -62,14 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     },
-    // Only the tools with a page of their own. The rest open in the Get
-    // Started panel on the home page and have no address to list.
-    ...PRODUCTS.filter(hasFullPage).map((p) => ({
-      url: `${BASE}/tools/${p.slug}`,
-      lastModified: toolDate(p.slug),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    // No tool pages: every tool opens in the Get Started panel on /tools.
     {
       url: `${BASE}/about`,
       lastModified: sourceDate("/about"),

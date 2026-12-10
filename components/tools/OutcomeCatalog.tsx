@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import ProductShot from "components/tools/ProductShot";
+import QuesoMark from "components/QuesoMark";
 import { openGetStarted } from "components/GetStarted";
 import { houseGradient } from "components/livery";
 import { CATALOG } from "copy/home";
@@ -53,10 +54,11 @@ export default function OutcomeCatalog() {
         </div>
       </div>
 
-      {/* The goals. Sticks under the top bar so switching is always one tap away. */}
-      <div className="sticky top-[84px] z-20 mt-12 bg-lightBG/85 py-3 backdrop-blur-md dark:bg-darkBG/85">
+      {/* The goals, as tiles with the Queso mark (his call, 2026-12-10: no pills).
+          A row that scrolls sideways on a phone, one line of seven on a wide screen. */}
+      <div className="mt-12">
         <div className="container mx-auto px-4">
-          <div className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible">
+          <div className="-mx-4 flex max-w-6xl gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-auto sm:px-0 lg:grid lg:grid-cols-7 lg:overflow-visible">
             <Chip active={only === null} onClick={() => setOnly(null)}>
               {CATALOG.everything}
             </Chip>
@@ -88,7 +90,6 @@ export default function OutcomeCatalog() {
 
 function Chip({
   active,
-  accent,
   onClick,
   children,
 }: {
@@ -102,20 +103,14 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium transition-colors ${
+      className={`group flex w-36 shrink-0 flex-col items-start justify-between gap-6 rounded-2xl border p-4 text-left text-[15px] font-light leading-snug transition-all duration-300 lg:w-auto ${
         active
-          ? "bg-lightText text-white dark:bg-darkText dark:text-darkBG"
-          : "bg-white/70 text-lightText ring-1 ring-lightText/10 hover:ring-lightText/30 dark:bg-white/[0.04] dark:text-darkText dark:ring-darkText/10 dark:hover:ring-darkText/30"
+          ? "border-transparent bg-[#0B0D12] text-white shadow-[0_24px_40px_-24px_rgba(15,26,42,0.6)] dark:bg-white dark:text-[#0B0D12]"
+          : "border-lightText/10 bg-white/50 text-lightText hover:-translate-y-0.5 hover:border-lightText/30 dark:border-white/10 dark:bg-white/[0.02] dark:text-darkText dark:hover:border-white/25"
       }`}
     >
-      {accent && (
-        <span
-          aria-hidden
-          className="h-2 w-2 rounded-full"
-          style={{ backgroundColor: accent }}
-        />
-      )}
-      {children}
+      <QuesoMark active={active} className={`h-7 w-7 ${active ? "" : "opacity-40 group-hover:opacity-100"} transition-opacity`} />
+      <span>{children}</span>
     </button>
   );
 }

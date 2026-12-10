@@ -39,9 +39,8 @@ export const metadata: Metadata = {
 
 
 /*
-  The company, and the business behind it. The website's own Service, offers
-  and questions moved to /tools/website with the rest of what used to be this
-  page; each tool carries its own on its page.
+  The company, and the business behind it. Tools have no pages of their
+  own; each one opens in the Get Started panel.
 */
 const jsonLd = {
   "@context": "https://schema.org",

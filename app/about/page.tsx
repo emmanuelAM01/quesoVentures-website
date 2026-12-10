@@ -116,8 +116,6 @@ const what: DeckCard[] = [
     icon: "browser",
     title: "How I got this ball rolling",
     body: "A site that brings in new business and keeps them coming back.",
-    href: "/tools/website",
-    cta: "See the website",
   },
   {
     mark: "Overqualified",

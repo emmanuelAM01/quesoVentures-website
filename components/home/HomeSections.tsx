@@ -8,7 +8,7 @@ import HeroSearch from "components/home/HeroSearch";
 import WebsiteChart from "components/home/WebsiteChart";
 import { SERIES } from "components/home/series";
 import { houseGradient } from "components/livery";
-import { PRODUCTS } from "components/catalog";
+import NetworkTiles from "components/home/NetworkTiles";
 import { formatGrowth } from "components/formatGrowth";
 import type { ReportCard } from "lib/reportCard";
 
@@ -28,11 +28,11 @@ export function CompanyHero() {
       <div className="container relative mx-auto px-4 pb-20 pt-16 sm:pt-24">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <h1 className="text-5xl font-extralight leading-[0.98] tracking-tight text-balance text-lightText sm:text-6xl xl:text-7xl dark:text-white">
+            <h1 className="text-5xl font-extralight leading-[0.98] tracking-tight text-balance text-[#3A3F4B] sm:text-6xl xl:text-7xl dark:text-white">
               {HOME.hero.headline}
             </h1>
             <span aria-hidden className="mt-8 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
-            <p className="mt-8 text-2xl font-light leading-snug tracking-tight text-lightText/80 sm:text-3xl dark:text-white/85">{HOME.hero.sub}</p>
+            <p className="mt-8 text-2xl font-light leading-snug tracking-tight text-[#5C6270] sm:text-3xl dark:text-white/85">{HOME.hero.sub}</p>
             <div className="mt-10">
               <SignUpButton from="hero" label={HOME.hero.button} />
             </div>
@@ -46,14 +46,12 @@ export function CompanyHero() {
 
 /**
  * Join the network: the free account sold as access, not as a list of
- * freebies (his call, 2026-12-10). Beside it, every tool sliding past in its
- * own colour, which is the picture of what is inside. Then the banner to the
+ * freebies (his call, 2026-12-10). Beside it, the tools as plain tiles with
+ * the Queso mark, one of them always working (NetworkTiles). Then the banner to the
  * catalog for the owner who already knows.
  */
 export function StartFree() {
   const n = HOME.network;
-  const third = Math.ceil(PRODUCTS.length / 3);
-  const rows = [PRODUCTS.slice(0, third), PRODUCTS.slice(third, third * 2), PRODUCTS.slice(third * 2)];
   return (
     <>
       <section id="start" className="scroll-mt-20 container mx-auto px-4 py-24 sm:py-32">
@@ -68,25 +66,7 @@ export function StartFree() {
             <p className="mt-5 text-base font-light text-lightTextMuted dark:text-darkTextMuted">{n.smallPrint}</p>
           </Reveal>
 
-          <div
-            aria-hidden
-            className="relative -rotate-3 space-y-4 overflow-hidden py-6"
-            style={{ maskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)" }}
-          >
-            {rows.map((row, r) => (
-              <div key={r} className={`flex w-max gap-3 ${r === 1 ? "queso-marquee-reverse" : "queso-marquee"}`}>
-                {[...row, ...row, ...row, ...row].map((t, i) => (
-                  <span
-                    key={`${t.key}-${i}`}
-                    className="inline-flex items-center gap-3 rounded-full border border-lightText/10 bg-white/80 px-6 py-4 text-xl font-light text-lightText shadow-[0_10px_30px_-20px_rgba(15,26,42,0.5)] dark:border-darkText/10 dark:bg-white/[0.04] dark:text-darkText"
-                  >
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: t.accent, boxShadow: `0 0 12px ${t.accent}` }} />
-                    {t.name}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
+          <NetworkTiles />
         </div>
       </section>
 
@@ -161,9 +141,6 @@ export function ProofBand({ card }: { card: ReportCard | null }) {
               <Link href="/report-card" className={arrowTone("light")}>
                 <ArrowMark size="sm" label={r.reportLink} />
               </Link>
-              <Link href="/tools/website" className={arrowTone("light")}>
-                <ArrowMark size="sm" label={r.websiteLink} />
-              </Link>
             </div>
           </div>
           {/* The chart on its own screen, dark in both modes, like a dashboard. */}
@@ -202,7 +179,9 @@ export function QuesoPlanBand() {
     <section className="container mx-auto px-4 pt-8">
       <div data-dark-section className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#0B0D12] px-8 py-14 shadow-[0_50px_100px_-50px_rgba(15,26,42,0.6)] dark:ring-1 dark:ring-white/10 sm:px-12 sm:py-16 lg:px-16">
         <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ backgroundImage: houseGradient() }} />
-        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <p className="relative text-center text-2xl font-extralight tracking-tight text-white/70 sm:text-3xl">{p.lead}</p>
+        <span aria-hidden className="relative mx-auto mt-6 block h-px w-full max-w-md bg-white/10" />
+        <div className="relative mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div>
             <h2 className="text-4xl font-extralight leading-[1.04] tracking-tight text-white sm:text-5xl">{p.name}</h2>
             <p className="mt-8 text-5xl font-extralight tabular-nums tracking-tight text-white">

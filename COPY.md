@@ -15,7 +15,6 @@ House rules: no dashes of any kind, no exclamation points, no emojis, short stat
 | Shared sections on city and industry pages | `components/siteCopy.ts` | the rest of the file |
 | Old pricing lines used on some pages | `components/pricingCopy.ts` | `PRICING` |
 | About page: page title, the 4 cards, the story by year | `app/about/page.tsx` | `TITLE`, `what`, `why` |
-| The Website page | `app/tools/website/page.tsx` | |
 | The Queso Revenue System page | `app/tools/queso-revenue-system/page.tsx` | |
 | Report Card page | `app/report-card/page.tsx` | |
 | Contact page | `app/contact/page.tsx` | |
