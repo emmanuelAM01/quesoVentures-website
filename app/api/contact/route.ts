@@ -1,92 +1,18 @@
 import nodemailer from "nodemailer";
 
 /**
- * The "get free report" form.
+ * The contact form: a message to Emmanuel by Gmail.
  *
- * This used to be the whole pipeline: compose a Gmail message to Emmanuel and
- * stop. The person who asked got a page saying their report was coming "within
- * 24 hours", and whether one ever arrived depended on him seeing that mail and
- * finding an evening.
- *
- * Now the portal takes it. Before this handler returns it has recorded the
- * lead, emailed the visitor a confirmation, and told Emmanuel. The report
- * itself is built behind that — reading their listing, fetching their site and
- * running Google's mobile speed test takes half a minute, and nobody watches a
- * form spinner for half a minute — and lands a minute later.
- *
- * Gmail stays as the fallback and is not going anywhere. A marketing site must
- * never lose a lead because another service was slow, redeploying, or missing
- * an environment variable, and that is exactly what happens to a form whose
- * only path out is a POST to somewhere else. So: try the portal, and if it does
- * not answer cleanly, mail it the old way and tell the visitor nothing went
- * wrong — because from their side, nothing did.
+ * Until 2026-12-10 this was the "get free report" form and handed every ask
+ * to the portal, which built a report and emailed it to whoever typed in. The
+ * free audit lives behind a free portal account now (components/signup.ts).
  */
 
 function isNonEmpty(v: unknown) {
   return typeof v === "string" && v.trim().length > 0;
 }
 
-/**
- * Hand the lead to the portal.
- *
- * The secret is read here, on the server, and never reaches the browser — the
- * same header the client form routes already use, so there is one secret to
- * rotate rather than two.
- *
- * The timeout is generous but the wait is not: the portal answers as soon as
- * the lead is saved and the confirmation is away, and does the slow half after
- * it has replied. The ceiling is here for the pathological case, not the
- * normal one.
- *
- * It returns the portal's own `acknowledged` rather than a boolean, because
- * only the portal knows whether the confirmation really went. This route used
- * to answer the question itself with "did the POST succeed, and does the
- * contact look like an email" — which is true right up until the send fails,
- * and then the visitor is told to go and check an inbox nothing was delivered
- * to. The portal already returns the real answer; this passes it through.
- */
-async function sendToPortal(payload: {
-  business_name: string;
-  business_address: string | null;
-  contact: string;
-  place_id: string | null;
-  message: string | null;
-  source_page: string | null;
-}): Promise<{ handled: boolean; acknowledged: boolean }> {
-  const nope = { handled: false, acknowledged: false };
-  const portal = process.env.PORTAL_URL;
-  if (!portal) return nope;
-
-  try {
-    const res = await fetch(`${portal.replace(/\/$/, "")}/api/website-lead`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(process.env.QUESO_FORMS_SECRET
-          ? { "x-queso-secret": process.env.QUESO_FORMS_SECRET }
-          : {}),
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(25000),
-    });
-
-    if (!res.ok) {
-      console.error("Portal lead intake failed", res.status, await res.text().catch(() => ""));
-      return nope;
-    }
-
-    const body = (await res.json().catch(() => null)) as { acknowledged?: boolean } | null;
-    // The lead is saved either way — that is what `handled` means, and it is
-    // what decides whether the Gmail fallback fires. Whether they were emailed
-    // is a separate fact and only the portal has it.
-    return { handled: true, acknowledged: !!body?.acknowledged };
-  } catch (err) {
-    console.error("Portal lead intake error", err);
-    return nope;
-  }
-}
-
-/** The old path, now only used when the portal could not take it. */
+/** Mail the message to Emmanuel. */
 async function mailEmmanuel(info: {
   name: string;
   contact: string;
@@ -109,12 +35,8 @@ async function mailEmmanuel(info: {
       from: `"Queso Ventures Website" <${user}>`,
       to,
       replyTo: info.contact.includes("@") ? info.contact : undefined,
-      // Says out loud that the automatic report did not go, so this is not
-      // mistaken for the ordinary copy of a lead that was already handled.
-      subject: `Website lead (no auto-report): ${info.name}`,
+      subject: `Website message: ${info.name}`,
       text: [
-        "The portal did not take this one, so no report was sent automatically.",
-        "",
         `Business: ${info.name}`,
         `Contact: ${info.contact}`,
         ...(info.placeId
@@ -179,28 +101,19 @@ export async function POST(req: Request) {
       );
     }
 
-    const portal = await sendToPortal({
-      business_name: name,
-      business_address: businessAddress || null,
-      contact,
-      place_id: placeId || null,
-      message: message || null,
-      source_page: sourcePage || null,
-    });
-
-    if (!portal.handled && !(await mailEmmanuel({ name, contact, message, placeId }))) {
-      // Both paths gone. This is the only case the visitor is told about,
-      // because it is the only one where their lead really is nowhere.
+    // A message to Emmanuel, and nothing else (2026-12-10). This form used to
+    // hand every ask to the portal, which built and emailed a free report to
+    // whoever filled it in; in practice that was vendors pitching. The free
+    // audit now lives behind a free account on the portal (/signup), where the
+    // business is picked off Google and the email is confirmed first.
+    if (!(await mailEmmanuel({ name, contact, message, placeId }))) {
       return Response.json(
         { error: "Could not send that. Give me a call instead and I'll sort it out." },
         { status: 500 }
       );
     }
 
-    // Whether anything actually reached them decides which sentence the form
-    // shows next. "Check your email" is a promise, and it is only made when the
-    // portal says a confirmation really did go to a real address.
-    return Response.json({ ok: true, acknowledged: portal.acknowledged }, { status: 200 });
+    return Response.json({ ok: true, acknowledged: false }, { status: 200 });
   } catch {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }

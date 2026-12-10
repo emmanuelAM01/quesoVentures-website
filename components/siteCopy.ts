@@ -37,7 +37,7 @@ export function siteCopy({ city }: PlaceContext = {}) {
       // Where the search terms live, since the headline carries none. Someone
       // who searched "website designer" needs to see the word on landing.
       sub: `Websites, SEO, and AI-SEO for ${where}, built by a software engineer.`,
-      cta: "Get My Free Report",
+      cta: "Get started for free",
       ctaPrefill:
         "I'd like the free report on where my business shows up.",
     },
@@ -141,7 +141,7 @@ export function siteCopy({ city }: PlaceContext = {}) {
       // options are all real and all live in the portal's onboarding terms,
       // which is where a client actually meets them. A landing page that opens
       // with the rules loses the reader before the rules matter.
-      terms: `${PRICING.minimumMonths} month minimum, then we are month to month.`,
+      terms: "Month to month, no minimum.",
     },
 
     /**
@@ -175,7 +175,7 @@ export function siteCopy({ city }: PlaceContext = {}) {
       */
       heading: "What's on your mind?",
       sub: "Want a free look into your business?",
-      cta: "Get My Free Report",
+      cta: "Get started for free",
       ctaPrefill:
         "I'd like the free report on where my business shows up.",
     },

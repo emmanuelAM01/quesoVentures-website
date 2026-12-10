@@ -134,7 +134,7 @@ export const PRODUCTS: Product[] = [
     built: true,
     list: 500,
     client: null,
-    terms: "No setup fee. 4 month minimum, then month to month.",
+    terms: "No setup fee. Month to month, no minimum.",
     accent: "#0690FF",
     demo: "website",
     line: "A website that brings in new business, kept working every month.",
@@ -714,7 +714,7 @@ export const departmentNumber = (o: Outcome) => String(OUTCOMES.indexOf(o) + 1).
  * switches it on. Not built yet: Inquire, which opens the ask (how a tool
  * earns being built). The website starts with the free report instead.
  */
-export function actionLabel(item: { key?: string; buyUrl?: string }, website = "Free report"): string {
+export function actionLabel(item: { key?: string; buyUrl?: string }, website = "Start free"): string {
   if (item.key === "website") return website;
   return item.buyUrl ? "Subscribe" : "Inquire";
 }

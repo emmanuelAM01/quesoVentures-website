@@ -29,9 +29,7 @@ export const PRICING = {
   monthlyLabel: "$500",
   /** What traditional agencies charge. The anchor in every comparison. */
   agencyAnchor: "$1,500",
-  /** MINIMUM_MONTHS */
-  minimumMonths: 4,
-  /** NOTICE_DAYS. Runs from the end of the minimum, not from the request. */
+  /** NOTICE_DAYS. No minimum since terms version 2 (2026-12-10): month to month from the first payment. */
   noticeDays: 30,
   /** GRACE_DAYS: days after a failed payment before anything happens. */
   graceDays: 3,
@@ -39,8 +37,10 @@ export const PRICING = {
   lateFeePct: "10%",
   /** PAUSE_DAYS: days unpaid before the work and the site pause. */
   pauseDays: 5,
-  /** HOSTING_ONLY_PRICE: keeping the site up after the plan ends. */
-  hostingOnly: "$20",
+  /** HOSTING_ONLY_PRICE: keeping the site up after the plan ends. Also in copy/home.ts PRICES. */
+  hostingOnly: "$50",
+  /** QUESO_SEO_PRICE: keeping the site up and worked on after the plan ends. */
+  quesoSeo: "$200",
 } as const;
 
 /**
@@ -86,7 +86,7 @@ export const PRICING_FAQ = {
  */
 export const MONTHLY_PLAN_OFFER = {
   "@type": "Offer" as const,
-  name: "Monthly Websites, SEO & AI-SEO Plan",
+  name: "The Queso Plan",
   availability: "https://schema.org/InStock",
   priceCurrency: "USD",
   price: String(PRICING.monthly),
@@ -102,11 +102,5 @@ export const MONTHLY_PLAN_OFFER = {
       unitCode: "MON",
     },
   },
-  eligibleDuration: {
-    "@type": "QuantitativeValue" as const,
-    minValue: PRICING.minimumMonths,
-    unitCode: "MON",
-    description: `${PRICING.minimumMonths} month minimum, then month to month.`,
-  },
-  description: `Website design, hosting, local SEO, Google Business Profile management, AI assistant visibility, and custom tools built for the business over time. ${PRICING.monthlyLabel} a month with no setup fee, ${PRICING.minimumMonths} month minimum, then month to month.`,
+  description: `Website, Queso SEO (search and AI search visibility), Website Chat, Queso Organizer, and AI replies on forms. ${PRICING.monthlyLabel} a month with no setup fee, month to month, no minimum.`,
 };

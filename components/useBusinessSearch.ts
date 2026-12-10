@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PlaceSuggestion } from "app/api/places/route";
-import { trackCtaClick, type Placement } from "./analytics";
+import type { Placement } from "./analytics";
+import { goSignUp } from "./signup";
 
 /**
  * The search that takes itself over.
@@ -155,29 +156,11 @@ export function useBusinessSearch({
     setShowResults(true);
   };
 
+  /** Off to the free sign-up, with the business they just searched typed in for them. */
   const requestReport = () => {
     const name = chosen?.name ?? entered;
     if (!name) return;
-    trackCtaClick(from);
-    window.dispatchEvent(
-      new CustomEvent("contact:prefill", {
-        detail: {
-          title: "Get My Free Report",
-          // The label the field shows, and underneath it the same pick still
-          // in pieces. Sending only the joined string made the form re-derive
-          // a name out of it, which is a guess we never had to make.
-          business:
-            chosen && chosen.address ? `${chosen.name}, ${chosen.address}` : name,
-          businessName: chosen?.name ?? name,
-          businessAddress: chosen?.address ?? "",
-          placeId: chosen?.placeId ?? "",
-          message: `I'd like the free report for ${name}.`,
-        },
-      })
-    );
-    window.dispatchEvent(
-      new CustomEvent("modal:open", { detail: { id: "contact-popup" } })
-    );
+    goSignUp(from, name);
   };
 
   /** Whose name the mock result carries. */

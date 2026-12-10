@@ -3,6 +3,9 @@ import LavaLamp from "components/LavaLamp";
 import Reveal from "components/Reveal";
 import ArrowMark, { arrowTone } from "components/ArrowMark";
 import GetIt from "components/tools/GetIt";
+import SignUpButton from "components/SignUpButton";
+import { OUTCOMES, PACKS, packContents, priceLabel } from "components/catalog";
+import { HOME, PRICES } from "copy/home";
 import HeroSearch from "components/home/HeroSearch";
 import WebsiteChart from "components/home/WebsiteChart";
 import { SERIES } from "components/home/series";
@@ -11,14 +14,14 @@ import { formatGrowth } from "components/formatGrowth";
 import type { ReportCard } from "lib/reportCard";
 
 /**
- * The home, as the company's front page: what this is, every tool it makes
- * (ToolDeck), how they get made (Receipt), proof it works, who is behind it. Each section answers
- * one question and hands off to the page that answers it in full, so nothing
- * here is said twice on the site.
+ * The home, as the company's front page (rebuilt 2026-12-10, minimal, in the
+ * About page's voice): what this is and the one way in, where to start (free,
+ * the Queso plan, the bundles), every tool (ToolDeck), who is behind it, and
+ * the close. Websites are one tool among many now, not the headline.
  */
 
 /**
- * What this is, in one line, and the joke the name was always making.
+ * What this is, in one line (his pick, 2026-12-10), and the one way in.
  * The search beside it is the picture: one business, many tools at work.
  */
 export function CompanyHero() {
@@ -28,19 +31,20 @@ export function CompanyHero() {
       <div className="container relative mx-auto px-4 pb-20 pt-16 sm:pt-24">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <h1 className="text-5xl font-extralight leading-[0.98] tracking-tight text-balance text-white sm:text-7xl xl:text-8xl">
-              Software for small businesses.
+            <h1 className="text-5xl font-extralight leading-[0.98] tracking-tight text-balance text-white sm:text-6xl xl:text-7xl">
+              {HOME.hero.headline}
             </h1>
             <span aria-hidden className="mt-8 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
-            <p className="mt-8 text-3xl font-light leading-tight tracking-tight text-white/90 sm:text-4xl">
-              <span className="bg-clip-text text-transparent" style={{ backgroundImage: houseGradient() }}>
-                Ventures is plural for a reason.
-              </span>
+            <p className="mt-8 text-2xl font-light leading-snug tracking-tight text-white/85 sm:text-3xl">
+              {HOME.hero.sub}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <GetIt label="Get Started" from="home" tone="dark" size="lg" />
+              <SignUpButton from="hero" tone="dark" label={HOME.hero.button} />
+              <Link href="/#start" className={arrowTone("dark")}>
+                <ArrowMark tone="dark" size="sm" label={HOME.hero.plansLink} />
+              </Link>
               <Link href="/#tools" className={arrowTone("dark")}>
-                <ArrowMark tone="dark" size="sm" label="Every tool" />
+                <ArrowMark tone="dark" size="sm" label={HOME.hero.toolsLink} />
               </Link>
             </div>
           </div>
@@ -48,6 +52,103 @@ export function CompanyHero() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Where to start, three ways, then the bundles. Free first, because that is
+ * the button everywhere; the Queso plan next, because it is the whole thing;
+ * the bundles under them for an owner who knows the one result they want.
+ * The full catalog is the next section (ToolDeck).
+ */
+export function StartHere() {
+  return (
+    <section id="start" className="scroll-mt-20 container mx-auto px-4 py-28 sm:py-36">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <h2 className="text-5xl font-extralight leading-[1.02] tracking-tight text-lightText sm:text-6xl dark:text-darkText">
+            {HOME.start.heading}
+          </h2>
+          <span aria-hidden className="mt-8 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
+        </Reveal>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="flex flex-col rounded-[2rem] border border-lightText/10 bg-white/60 p-8 sm:p-10 dark:border-darkText/10 dark:bg-white/[0.03]">
+            <p className="text-3xl font-light tracking-tight text-lightText dark:text-darkText">{HOME.start.free.name}</p>
+            <p className="mt-3 text-4xl font-extralight tabular-nums tracking-tight text-lightText dark:text-darkText">{HOME.start.free.price}</p>
+            <ul className="mb-10 mt-8 space-y-3 text-lg font-light text-lightTextMuted dark:text-darkTextMuted">
+              {HOME.start.free.points.map((point) => (
+                <Point key={point}>{point}</Point>
+              ))}
+            </ul>
+            <div className="mt-auto">
+              <SignUpButton from="get_started" size="lg" label={HOME.start.free.button} />
+            </div>
+          </div>
+
+          <div className="relative flex flex-col overflow-hidden rounded-[2rem] bg-[#0B0D12] p-8 sm:p-10">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ backgroundImage: houseGradient() }} />
+            <div className="relative flex flex-1 flex-col">
+              <p className="text-3xl font-light tracking-tight text-white">{HOME.start.plan.name}</p>
+              <p className="mt-3 text-4xl font-extralight tabular-nums tracking-tight text-white">
+                ${PRICES.plan} <span className="text-xl text-white/60">{HOME.start.plan.perMonth}</span>
+              </p>
+              <ul className="mb-6 mt-8 space-y-3 text-lg font-light text-white/80">
+                {HOME.start.plan.points.map((point) => (
+                  <Point key={point} dark>
+                    {point}
+                  </Point>
+                ))}
+              </ul>
+              <p className="mb-10 text-base font-light text-white/55">{HOME.start.plan.smallPrint}</p>
+              <div className="mt-auto">
+                <SignUpButton from="get_started" tone="dark" label={HOME.start.plan.button} />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20">
+          <h3 className="text-3xl font-extralight tracking-tight text-lightText sm:text-4xl dark:text-darkText">{HOME.start.bundlesHeading}</h3>
+          <div className="mt-8 border-t border-lightText/10 dark:border-darkText/10">
+            {PACKS.map((pack) => {
+              const outcome = OUTCOMES.find((o) => o.key === pack.outcome)!;
+              return (
+                <div
+                  key={pack.key}
+                  className="grid gap-4 border-b border-lightText/10 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10 dark:border-darkText/10"
+                >
+                  <div>
+                    <p className="flex items-center gap-3 text-2xl font-light tracking-tight text-lightText dark:text-darkText">
+                      <span aria-hidden className="h-[3px] w-6 shrink-0 rounded-full" style={{ backgroundColor: outcome.accent }} />
+                      {outcome.label}
+                    </p>
+                    <p className="mt-2 max-w-2xl text-lg font-light text-lightTextMuted dark:text-darkTextMuted">{pack.line}</p>
+                    <p className="mt-1 text-base font-light text-lightTextMuted/80 dark:text-darkTextMuted/80">{packContents(pack)}</p>
+                  </div>
+                  <div className="flex items-center gap-6 sm:justify-end">
+                    <span className="text-xl font-light tabular-nums text-lightText dark:text-darkText">{priceLabel(pack)}</span>
+                    <GetIt orderKey={`pack:${pack.key}`} label={HOME.start.bundleButton} from="get_started" />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Point({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <li className="flex gap-3">
+      <span
+        aria-hidden
+        className={`mt-[0.7em] h-[3px] w-3 shrink-0 rounded-full ${dark ? "bg-white/50" : "bg-lightText/30 dark:bg-darkText/30"}`}
+      />
+      <span>{children}</span>
+    </li>
   );
 }
 
@@ -113,11 +214,11 @@ export function FounderLine() {
     <section className="container mx-auto px-4 py-28 sm:py-36">
       <Reveal className="mx-auto max-w-4xl text-center">
         <p className="text-3xl font-light leading-tight tracking-tight text-balance text-lightText sm:text-4xl md:text-5xl dark:text-darkText">
-          Industry-trained software engineer, working for the businesses that rarely get one.
+          {HOME.founder.line}
         </p>
         <span aria-hidden className="mx-auto mt-9 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
         <Link href="/about" className={`${arrowTone("light")} mt-10`}>
-          <ArrowMark label="Meet the founder" />
+          <ArrowMark label={HOME.founder.link} />
         </Link>
       </Reveal>
     </section>

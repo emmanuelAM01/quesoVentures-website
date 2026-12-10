@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import { HOME } from "copy/home";
 import Footer from "components/Footer";
 import FreeAudit from "components/FreeAudit";
 import KonamiEasterEgg from "components/KonamiEasterEgg";
-import { CompanyHero, FounderLine, ProofBand } from "components/home/HomeSections";
+import { CompanyHero, FounderLine, StartHere } from "components/home/HomeSections";
 import ToolDeck from "components/home/ToolDeck";
 import OpenToolFromAddress from "components/home/OpenToolFromAddress";
-import Receipt from "components/home/Receipt";
-import { getReportCard } from "lib/reportCard";
 import {
   BUSINESS,
   LOCAL_BUSINESS_SCHEMA,
@@ -14,9 +13,8 @@ import {
   SAME_AS,
 } from "components/businessInfo";
 
-const TITLE = "Queso Ventures | Software for Small Businesses, Originated from Houston, TX";
-const DESCRIPTION =
-  "Websites and tools that bring customers in, bring them back, and straighten out the busywork. Built by talking to owners, one shop at a time.";
+const TITLE = HOME.title;
+const DESCRIPTION = HOME.description;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -39,8 +37,6 @@ export const metadata: Metadata = {
   },
 };
 
-// The proof band reads the Report Card, which is cached for an hour.
-export const revalidate = 3600;
 
 /*
   The company, and the business behind it. The website's own Service, offers
@@ -79,8 +75,7 @@ const jsonLd = {
   ],
 };
 
-export default async function Page() {
-  const card = await getReportCard();
+export default function Page() {
   return (
     <div className="flex min-h-screen flex-col bg-lightBG dark:bg-darkBG">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -88,9 +83,8 @@ export default async function Page() {
       <OpenToolFromAddress />
       <main>
         <CompanyHero />
+        <StartHere />
         <ToolDeck />
-        <Receipt />
-        <ProofBand card={card} />
         <FounderLine />
         <FreeAudit image={{ src: "/hero/ctaHero.JPEG", alt: "A trench path running into the treeline at Verdun" }} />
       </main>

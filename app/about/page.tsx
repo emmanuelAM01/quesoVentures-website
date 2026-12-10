@@ -6,7 +6,6 @@ import AboutDeck, { type DeckCard } from "components/AboutDeck";
 import AboutChapters, { type Chapter } from "components/AboutChapters";
 import { PAINT } from "components/livery";
 import NicheCtaButton from "components/NicheCtaButton";
-import AboutResumes from "components/AboutResumes";
 import { BUSINESS, breadcrumbSchema } from "components/businessInfo";
 
 const GITHUB = "https://github.com/emmanuelAM01";
@@ -361,14 +360,13 @@ export default function AboutPage() {
                   from="about"
                   variant="arrow"
                   message="I want to see what my business could look like online."
-                  label="Get My Free Report"
+                  label="Get started for free"
                 />
               </div>
             </Reveal>
           </div>
         </section>
       </main>
-      <AboutResumes />
       <Footer />
     </div>
   );

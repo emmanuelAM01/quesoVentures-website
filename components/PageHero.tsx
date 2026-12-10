@@ -35,7 +35,7 @@ export default function PageHero({
   image,
   slides,
   prefill,
-  ctaLabel = "Get My Free Report",
+  ctaLabel = "Get started for free",
   from = "hero",
   note,
   above,

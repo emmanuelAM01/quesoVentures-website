@@ -1,7 +1,8 @@
 "use client";
 
-import { trackCtaClick, type Placement } from "components/analytics";
+import type { Placement } from "components/analytics";
 import ArrowMark, { arrowTone, type ArrowTone } from "components/ArrowMark";
+import { goSignUp } from "components/signup";
 
 interface Props {
   message: string;
@@ -22,13 +23,11 @@ export default function NicheCtaButton({
   tone = "light",
   from = "hero",
 }: Props) {
-  const open = () => {
-    trackCtaClick(from);
-    window.dispatchEvent(
-      new CustomEvent("contact:prefill", { detail: { message, title: label } })
-    );
-    window.dispatchEvent(new CustomEvent("modal:open", { detail: { id: "contact-popup" } }));
-  };
+  // Every one of these used to open the free report form. Now they all go to
+  // the free sign-up; `message` is kept so callers do not have to change, and
+  // is no longer sent anywhere.
+  void message;
+  const open = () => goSignUp(from);
 
   if (variant === "arrow") {
     return (
