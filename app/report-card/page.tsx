@@ -60,7 +60,7 @@ export default async function ReportCardPage() {
           copy={{
             ...SITE_COPY.audit,
             heading: "Want your business on this chart?",
-            sub: "Get a free report on where you show up today. Then let me build your line.",
+            sub: "Run a free audit on where you show up today. Then let me build your line.",
             ctaPrefill: "I saw the Report Card. I want my business on it.",
           }}
         />

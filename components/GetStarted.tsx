@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { PiArrowLeftBold, PiArrowRightBold, PiArrowUpRightBold, PiCaretDownBold, PiCaretRightBold, PiXBold } from "react-icons/pi";
 import ProductShot from "components/tools/ProductShot";
 import ContactForm from "components/ContactForm";
+import { signupHref } from "components/signup";
+import { HOME } from "copy/home";
 import { trackCtaClick, type Placement } from "components/analytics";
 import { houseGradient } from "components/livery";
 import {
@@ -63,16 +65,20 @@ export function openGetStarted(key?: string, from: Placement = "get_started", bu
  * Clicking it again while the panel is open lands on the dim behind the panel,
  * which closes it.
  */
-export function GetStartedButton({ from = "header", label = "Get Started" }: { from?: Placement; label?: string }) {
+/**
+ * The button in the top bar. It used to open this panel's catalog; since
+ * 2026-12-10 it is the one way in, the free sign-up. The catalog is the
+ * homepage's Every tool section and /tools. Its words: copy/home.ts.
+ */
+export function GetStartedButton({ from = "header", label = HOME.headerButton }: { from?: Placement; label?: string }) {
   return (
-    <button
-      type="button"
-      onClick={() => openGetStarted(undefined, from)}
-      aria-haspopup="dialog"
+    <a
+      href={signupHref()}
+      onClick={() => trackCtaClick(from)}
       className="inline-flex items-center whitespace-nowrap rounded-full bg-lightButton px-4 py-2 text-[15px] font-semibold text-lightBG transition-colors hover:bg-lightButtonHover dark:bg-darkButton dark:text-darkBG dark:hover:bg-darkButtonHover"
     >
       {label}
-    </button>
+    </a>
   );
 }
 
@@ -329,14 +335,21 @@ function ToolStep({ tool, onAsk, onLeave }: { tool: Orderable; onAsk: () => void
       </p>
       {smallPrint && <p className="mt-1 text-sm text-lightTextMuted dark:text-darkTextMuted">{smallPrint}</p>}
 
-      {tool.buyUrl ? (
+      {isWebsite ? (
+        // The website starts with the free business audit, which lives in a
+        // free account on the portal now, not in a form here.
+        <a href={signupHref()} className={primaryButton}>
+          Get started for free
+          <PiArrowRightBold aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
+      ) : tool.buyUrl ? (
         <a href={tool.buyUrl} className={primaryButton}>
           Subscribe
           <PiArrowUpRightBold aria-hidden className="h-4 w-4" />
         </a>
       ) : (
         <button type="button" onClick={onAsk} className={primaryButton}>
-          {isWebsite ? "Get my free report" : "Ask about it"}
+          Ask about it
           <PiArrowRightBold aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       )}
@@ -397,26 +410,23 @@ function ToolStep({ tool, onAsk, onLeave }: { tool: Orderable; onAsk: () => void
  * one it is the open ask from the foot of the list.
  */
 function AskStep({ tool, business, onClose }: { tool?: Orderable; business?: StartedBusiness; onClose: () => void }) {
-  const isWebsite = tool?.isWebsite ?? false;
   return (
     <div>
       <p className="text-3xl font-light tracking-tight">
-        {isWebsite ? "Your free report" : tool ? `Ask about ${tool.name}` : "Ask for it"}
+        {tool ? `Ask about ${tool.name}` : "Ask for it"}
       </p>
       <p className="mb-6 mt-2 text-base font-light leading-relaxed text-lightTextMuted dark:text-darkTextMuted">
-        {isWebsite
-          ? "Where you show up on Google, on Maps, and in AI answers. Then we talk website."
-          : tool
-            ? "Tell me where to reach you. I reply with how it would work for your business, and a free report on where you show up today."
-            : "Tell me what slows your week down. Every tool here started that way."}
+        {tool
+          ? "Tell me where to reach you. I reply with how it would work for your business."
+          : "Tell me what slows your week down. Every tool here started that way."}
       </p>
       <ContactForm
-        topic={tool && !isWebsite ? (tool.contents ? `${tool.name} (${tool.contents})` : tool.name) : undefined}
+        topic={tool ? (tool.contents ? `${tool.name} (${tool.contents})` : tool.name) : undefined}
         prefillBusiness={business?.label}
         prefillBusinessName={business?.name}
         prefillBusinessAddress={business?.address}
         prefillPlaceId={business?.placeId}
-        submitLabel={isWebsite ? "Send My Report" : "Send"}
+        submitLabel="Send"
         onClose={onClose}
       />
     </div>

@@ -330,7 +330,7 @@ export default function SearchDemo() {
           }}
           className="mt-5 w-full rounded-xl bg-lightButton px-5 py-3 text-base font-semibold text-lightBG transition-colors hover:bg-lightButtonHover dark:bg-darkButton dark:text-darkBG dark:hover:bg-darkButtonHover"
         >
-          Get the real report for {bizName}
+          Get the free audit for {bizName}
         </button>
       )}
     </div>

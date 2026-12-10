@@ -61,7 +61,7 @@ export default function ContactForm({
   prefillBusinessAddress = "",
   prefillPlaceId = "",
   onClose,
-  submitLabel = "Send My Report",
+  submitLabel = "Send",
   topic,
   note,
 }: Props) {
@@ -141,7 +141,7 @@ export default function ContactForm({
           <div className="space-y-3 text-base font-light text-lightTextMuted dark:text-darkTextMuted">
             {topic && <p>I will reply about {topic} within 24 hours.</p>}
             <p>
-              Check your email, you should have gotten something. High chance your report is already in your inbox too. (Be sure to check spam/junk)
+              Check your email, you should have gotten something. (Be sure to check spam/junk)
             </p>
             <p>
               If nothing shows up for over 24 hours, send an email here:{" "}

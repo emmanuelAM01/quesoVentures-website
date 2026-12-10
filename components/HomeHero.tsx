@@ -47,7 +47,7 @@ export default function HomeHero({
   headline,
   sub,
   prefill,
-  ctaLabel = "Get My Free Report",
+  ctaLabel = "Get started for free",
   note,
   image,
   aside,

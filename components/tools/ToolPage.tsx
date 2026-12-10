@@ -64,7 +64,7 @@ export function ToolHero({ product }: { product: Product }) {
             )}
 
             <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <GetIt orderKey={product.key} from="tool_page" tone="dark" size="lg" label={actionLabel(product, "Get my free report")} />
+              <GetIt orderKey={product.key} from="tool_page" tone="dark" size="lg" label={actionLabel(product, "Get started for free")} />
               <Link href="/#tools" className={arrowTone("dark")}>
                 <ArrowMark tone="dark" size="sm" label="Every tool" />
               </Link>
@@ -185,7 +185,7 @@ export function ReadyWhenYouAre({ product }: { product: Product }) {
           <span aria-hidden className="mt-8 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
           <p className="mt-8 max-w-2xl text-xl font-light leading-relaxed text-white/80 sm:text-2xl">{product.line}</p>
           <div className="mt-10">
-            <GetIt orderKey={product.key} from="tool_page" tone="dark" size="lg" label={actionLabel(product, "Get my free report")} />
+            <GetIt orderKey={product.key} from="tool_page" tone="dark" size="lg" label={actionLabel(product, "Get started for free")} />
           </div>
         </div>
       </div>

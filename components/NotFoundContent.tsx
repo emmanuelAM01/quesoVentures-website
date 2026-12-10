@@ -48,7 +48,7 @@ export default function NotFoundContent() {
                       variant="arrow"
                       tone="dark"
                       message="I ended up on your 404 page and figured I'd still reach out."
-                      label="Get My Free Report"
+                      label="Get started for free"
                     />
                     <Link href="/" className={arrowTone("dark")}>
                       <ArrowMark tone="dark" label="Ready to leave the party?" />

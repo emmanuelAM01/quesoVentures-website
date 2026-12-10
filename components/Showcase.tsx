@@ -221,7 +221,7 @@ function SearchCard({ on }: { on: boolean }) {
           }}
           className="mt-4 w-full truncate rounded-xl bg-white px-5 py-3 text-sm font-semibold text-inkLight transition-opacity hover:opacity-90"
         >
-          Get the real report for {bizName}
+          Get the free audit for {bizName}
         </button>
       )}
     </div>
