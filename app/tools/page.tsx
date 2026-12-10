@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CATALOG } from "copy/home";
 import Footer from "components/Footer";
 import FreeAudit from "components/FreeAudit";
-import ToolDeck from "components/home/ToolDeck";
+import OutcomeCatalog from "components/tools/OutcomeCatalog";
 import OpenToolFromAddress from "components/home/OpenToolFromAddress";
 import { QuesoPlanBand } from "components/home/HomeSections";
 
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The catalog: every tool, one at a time (ToolDeck), then all of it as the
- * Queso Plan. The homepage's banner sends the owner who already knows what
+ * The catalog: every tool by what it gets you (OutcomeCatalog), then all of
+ * it as the Queso Plan. The homepage's banner sends the owner who already knows what
  * they want here. A tool's old address (/tools/booking) lands here as
  * /tools?tool=booking and opens that tool.
  */
@@ -34,7 +34,7 @@ export default function ToolsPage() {
     <div className="flex min-h-screen flex-col bg-lightBG dark:bg-darkBG">
       <OpenToolFromAddress />
       <main>
-        <ToolDeck />
+        <OutcomeCatalog />
         <QuesoPlanBand />
         <FreeAudit />
       </main>

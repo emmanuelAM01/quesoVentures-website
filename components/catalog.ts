@@ -464,9 +464,11 @@ export const PRODUCTS: Product[] = [
     name: "Forms",
     outcome: "organized",
     built: true,
-    list: 20,
+    // Free with every account since 2026-12-10 (portal sign-up); clientNote is
+    // what the catalog shows where the price would be.
+    list: null,
     client: null,
-    clientNote: "Included for Queso clients",
+    clientNote: "Free",
     accent: "#7DC23B",
     demo: "forms",
     line: "A form and a QR code. Every answer lands in your email.",

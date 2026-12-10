@@ -28,27 +28,14 @@ export const HOME = {
   /** The button in the top bar, on every page. */
   headerButton: "Start free",
 
-  /** The top of the homepage, drawn as a magazine cover. */
-  cover: {
-    /** The big name across the top. */
-    masthead: "Queso",
-    mastheadSmall: "Ventures",
+  hero: {
     headline: "AI that runs the busy work, so you can run the business.",
+    sub: "Pick what your business needs and watch it work for you.",
     button: "Get started for free",
-    /** The round sticker on the phone. Not a button. Two short lines. */
-    sticker: ["Start", "for $0"],
-    /** The stories down the side of the cover. A short bold start, then the rest. */
-    coverLines: [
-      { bold: "Psychics", rest: "I go into psychics and they give ME money." },
-      { bold: "Barbershops", rest: "Same with barbershops." },
-    ],
-    /** The strip along the bottom of the cover, like the corner of a magazine. */
-    issue: "Issue 01 · Winter 2026 · Houston, TX",
-    price: "$0.00",
   },
 
   /**
-   * The businesses whose names type into the phone on the cover. Made up,
+   * The businesses whose names type into the phone in the hero. Made up,
    * one per trade. Mostly trades, plus a few for fun.
    */
   sampleBusinesses: [
@@ -64,7 +51,7 @@ export const HOME = {
     "Taco Loco Truck",
   ],
 
-  /** Right under the cover. */
+  /** Right under the hero. */
   free: {
     heading: "Start for free.",
     points: [
@@ -103,9 +90,25 @@ export const HOME = {
 /** The catalog page (/tools). The tools themselves are in components/catalog.ts. */
 export const CATALOG = {
   title: "The Catalog | Queso Ventures",
-  description: "Every Queso Ventures tool, one at a time. Pick the one you need, or get all of it with the Queso Plan.",
-  /** The big line at the top of the tools. */
+  description: "Every Queso Ventures tool, by what it gets you. Pick one, get a set, or get all of it with the Queso Plan.",
   heading: "What do you need?",
+  line: "Pick what you want more of. Every tool runs on its own.",
+  /** The first button in the row of goals. */
+  everything: "Everything",
+  /** The card in each goal that has every tool in it together. */
+  bundle: {
+    together: "together",
+    separately: "separately",
+    button: "Get the set",
+  },
+  /** What each tool card says on hover and for its button. */
+  toolButton: "See it",
+  /** The last card. */
+  notListed: {
+    heading: "Not on the list?",
+    line: "Tell me what eats your week. If it can be built, I build it.",
+    button: "Tell me",
+  },
 
   /** The band under the tools. */
   plan: {
