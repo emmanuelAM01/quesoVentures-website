@@ -3,8 +3,8 @@ import { HOME } from "copy/home";
 import Footer from "components/Footer";
 import FreeAudit from "components/FreeAudit";
 import KonamiEasterEgg from "components/KonamiEasterEgg";
-import { CompanyHero, FounderLine, StartHere } from "components/home/HomeSections";
-import ToolDeck from "components/home/ToolDeck";
+import { CompanyHero, FounderLine, ProofBand, StartFree } from "components/home/HomeSections";
+import { getReportCard } from "lib/reportCard";
 import OpenToolFromAddress from "components/home/OpenToolFromAddress";
 import {
   BUSINESS,
@@ -75,7 +75,11 @@ const jsonLd = {
   ],
 };
 
-export default function Page() {
+// The report card band reads the Report Card, which is cached for an hour.
+export const revalidate = 3600;
+
+export default async function Page() {
+  const card = await getReportCard();
   return (
     <div className="flex min-h-screen flex-col bg-lightBG dark:bg-darkBG">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -83,8 +87,8 @@ export default function Page() {
       <OpenToolFromAddress />
       <main>
         <CompanyHero />
-        <StartHere />
-        <ToolDeck />
+        <StartFree />
+        <ProofBand card={card} />
         <FounderLine />
         <FreeAudit image={{ src: "/hero/ctaHero.JPEG", alt: "A trench path running into the treeline at Verdun" }} />
       </main>

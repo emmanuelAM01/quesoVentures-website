@@ -1,7 +1,7 @@
 /**
- * Every word on the homepage, in one place. Change the text here; the page
- * picks it up. Nothing below needs any code knowledge: keep the quotes and
- * the commas, change what is between the quotes.
+ * Every word on the homepage and the catalog page, in one place. Change the
+ * text here; the pages pick it up. Nothing below needs any code knowledge:
+ * keep the quotes and the commas, change what is between the quotes.
  *
  * House rules (START_HERE.md): no dashes of any kind, no exclamation points,
  * no emojis, short statements.
@@ -9,7 +9,7 @@
  * Where everything else lives: COPY.md at the top of the repo.
  */
 
-/** The prices on the homepage. The portal's own copy of these is in the portal repo, packages/products. */
+/** The prices on the site. The portal's own copy of these is in the portal repo, packages/products. */
 export const PRICES = {
   plan: 500,
   /** After the plan: keep the site up as it is. */
@@ -28,45 +28,67 @@ export const HOME = {
   /** The button in the top bar, on every page. */
   headerButton: "Start free",
 
-  hero: {
+  /** The top of the homepage, drawn as a magazine cover. */
+  cover: {
+    /** The big name across the top. */
+    masthead: "Queso",
+    mastheadSmall: "Ventures",
     headline: "AI that runs the busy work, so you can run the business.",
-    sub: "Pick what your business needs and watch it work for you.",
     button: "Get started for free",
-    plansLink: "Plans",
-    toolsLink: "Every tool",
+    /** The round sticker on the phone. Not a button. Two short lines. */
+    sticker: ["Start", "for $0"],
+    /** The stories down the side of the cover. A short bold start, then the rest. */
+    coverLines: [
+      { bold: "Psychics", rest: "I go into psychics and they give ME money." },
+      { bold: "Barbershops", rest: "Same with barbershops." },
+    ],
+    /** The strip along the bottom of the cover, like the corner of a magazine. */
+    issue: "Issue 01 · Winter 2026 · Houston, TX",
+    price: "$0.00",
   },
 
-  start: {
-    heading: "Start free. Add what you need.",
+  /**
+   * The businesses whose names type into the phone on the cover. Made up,
+   * one per trade. Mostly trades, plus a few for fun.
+   */
+  sampleBusinesses: [
+    "Bob's Roofing",
+    "Lone Star Plumbing",
+    "Westside Auto",
+    "Fresh Fade Barbershop",
+    "Bayou City Electric",
+    "Madame Rosa Psychic",
+    "Gulf Coast AC & Heating",
+    "Glazed Donut Co",
+    "Big Tex Wraps",
+    "Taco Loco Truck",
+  ],
 
-    free: {
-      name: "Free",
-      price: "$0",
-      points: [
-        "A free business audit. Where you show up on Google, on Maps and in AI answers.",
-        "Queso Forms. Quote requests, sign ups, anything. Every answer lands in one inbox.",
-        "No card needed.",
-      ],
-      button: "Get started for free",
-    },
+  /** Right under the cover. */
+  free: {
+    heading: "Start for free.",
+    points: [
+      "A free business audit. Where you show up on Google, on Maps and in AI answers.",
+      "Queso Forms. Quote requests, sign ups, anything. Every answer lands in one inbox.",
+      "No card needed.",
+    ],
+    button: "Get started for free",
+  },
 
-    plan: {
-      name: "The Queso plan",
-      perMonth: "/ month",
-      points: [
-        "Your website, built for you.",
-        "Queso SEO, so you show up on Google, on Maps and in AI answers.",
-        "Website Chat, answering your customers day and night.",
-        "Queso Organizer, every customer and job in one place.",
-        "AI replies on every form.",
-      ],
-      smallPrint: `No contract. If you stop the plan, keep your website up for $${PRICES.hosting} a month, or $${PRICES.quesoSeo} with Queso SEO.`,
-      button: "Start with the plan",
-    },
+  /** The banner under Start for free. Goes to the catalog page. */
+  catalogBanner: {
+    line: "Heard of us before and know what you want?",
+    link: "Visit the catalog",
+  },
 
-    /** The bundles under the two cards. Their names, lines and prices are in components/catalog.ts (PACKS). */
-    bundlesHeading: "Or the one thing you need most",
-    bundleButton: "See it",
+  /** The proof: the Report Card's numbers, live. */
+  reportCard: {
+    title: "Here is the report card I'm actually proud to show.",
+    subtitle: "Since you are probably wondering, here is some data.",
+    /** Small line above the numbers. Only shows when there are numbers. */
+    note: "The average Queso Ventures website client.",
+    websiteLink: "The Website",
+    reportLink: "The full Report Card",
   },
 
   /** The founder line near the bottom. */
@@ -76,4 +98,27 @@ export const HOME = {
   },
 
   /** The full screen close at the bottom. Shared with other pages: components/siteCopy.ts (audit). */
+};
+
+/** The catalog page (/tools). The tools themselves are in components/catalog.ts. */
+export const CATALOG = {
+  title: "The Catalog | Queso Ventures",
+  description: "Every Queso Ventures tool, one at a time. Pick the one you need, or get all of it with the Queso Plan.",
+  /** The big line at the top of the tools. */
+  heading: "What do you need?",
+
+  /** The band under the tools. */
+  plan: {
+    name: "Or all of it. The Queso Plan.",
+    perMonth: "/ month",
+    points: [
+      "Your website, built for you.",
+      "Queso SEO, so you show up on Google, on Maps and in AI answers.",
+      "Website Chat, answering your customers day and night.",
+      "Queso Organizer, every customer and job in one place.",
+      "AI replies on every form.",
+    ],
+    smallPrint: `No contract. If you stop the plan, keep your website up for $${PRICES.hosting} a month, or $${PRICES.quesoSeo} with Queso SEO.`,
+    button: "Start with the plan",
+  },
 };

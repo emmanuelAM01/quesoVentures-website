@@ -13,7 +13,7 @@ const CLICKS_TO_TRIGGER = 3;
 const columnLink =
   "block py-1.5 text-[14px] text-[#8A949E] transition-colors hover:text-[#F5F7FA]";
 const FOOTER_LINKS = [
-  { href: "/#tools", label: "Tools" },
+  { href: "/tools", label: "Tools" },
   { href: "/report-card", label: "Report Card" },
   { href: "/about", label: "About" },
   { href: "/guide", label: "The Queso Guide" },

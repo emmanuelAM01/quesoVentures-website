@@ -16,6 +16,11 @@ import { productBySlug } from "components/catalog";
  */
 export default function OpenToolFromAddress() {
   useEffect(() => {
+    // The catalog used to be a place on the home page (/#tools).
+    if (window.location.pathname === "/" && window.location.hash === "#tools") {
+      window.location.replace("/tools");
+      return;
+    }
     const slug = new URLSearchParams(window.location.search).get("tool");
     const product = slug ? productBySlug(slug) : undefined;
     if (!product) return;

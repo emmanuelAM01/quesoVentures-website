@@ -5,11 +5,11 @@ House rules: no dashes of any kind, no exclamation points, no emojis, short stat
 
 | What you see | File | What to look for |
 |---|---|---|
-| **Homepage**: headline, the Free and Queso plan cards, founder line, the top bar button | `copy/home.ts` | Everything, top to bottom, in page order |
-| Homepage prices ($500 plan, $50 hosting, $200 Queso SEO) | `copy/home.ts` | `PRICES` at the top |
+| **Homepage**: the cover (name, headline, sticker, cover lines, issue strip), the sample businesses in the phone, Start for free, the catalog banner, the report card title and subtitle, founder line, the top bar button | `copy/home.ts` | `HOME`, top to bottom, in page order |
+| **Catalog page** (/tools): its heading and the Queso Plan band | `copy/home.ts` | `CATALOG` |
+| Prices ($500 plan, $50 hosting, $200 Queso SEO) | `copy/home.ts` | `PRICES` at the top |
 | Every tool: names, one-liners, points, questions, prices | `components/catalog.ts` | `PRODUCTS` (one block per tool) |
 | The goals (Get found online, Get people calling...) | `components/catalog.ts` | `OUTCOMES` |
-| The bundles: lines and prices | `components/catalog.ts` | `PACKS` |
 | The close at the bottom of most pages ("What's on your mind?") | `components/siteCopy.ts` | `audit:` |
 | Shared sections on city and industry pages | `components/siteCopy.ts` | the rest of the file |
 | Old pricing lines used on some pages | `components/pricingCopy.ts` | `PRICING` |

@@ -67,9 +67,8 @@ const nextConfig = {
       "deliveries",
     ];
     return [
-      { source: "/tools", destination: "/#tools", permanent: true },
-      { source: `/tools/:slug(${panelTools.join("|")})`, destination: "/?tool=:slug#tools", permanent: true },
-      { source: "/studios", destination: "/#tools", permanent: true },
+      { source: `/tools/:slug(${panelTools.join("|")})`, destination: "/tools?tool=:slug", permanent: true },
+      { source: "/studios", destination: "/tools", permanent: true },
       { source: "/studios/qrs", destination: "/tools/queso-revenue-system", permanent: true },
       { source: "/services", destination: "/tools/website", permanent: true },
       ...suburbs.map((s) => ({ source: `/web-design-${s}-tx`, destination: "/tools/website", permanent: true })),

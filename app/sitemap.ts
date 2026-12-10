@@ -56,6 +56,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     },
+    {
+      url: `${BASE}/tools`,
+      lastModified: sourceDate("/tools"),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
     // Only the tools with a page of their own. The rest open in the Get
     // Started panel on the home page and have no address to list.
     ...PRODUCTS.filter(hasFullPage).map((p) => ({

@@ -6,6 +6,7 @@ import ProductShot from "components/tools/ProductShot";
 import Lineup from "components/tools/Lineup";
 import { openGetStarted } from "components/GetStarted";
 import { houseGradient } from "components/livery";
+import { CATALOG } from "copy/home";
 import { OUTCOMES, PRODUCTS, outcomeBy, productsFor, type Product } from "components/catalog";
 
 /**
@@ -98,7 +99,7 @@ export default function ToolDeck() {
 
   const heading = (
     <>
-      <h2 className="text-4xl font-extralight tracking-tight text-lightText sm:text-5xl lg:whitespace-nowrap xl:text-6xl dark:text-darkText">What do you need?</h2>
+      <h1 className="text-4xl font-black uppercase italic tracking-[-0.03em] text-lightText sm:text-5xl lg:whitespace-nowrap xl:text-6xl dark:text-darkText">{CATALOG.heading}</h1>
       <span aria-hidden className="mt-5 block h-1 w-24 rounded-full lg:mt-8" style={{ backgroundImage: houseGradient() }} />
     </>
   );
@@ -106,7 +107,7 @@ export default function ToolDeck() {
   if (calm) {
     return (
       <section id="tools" className="scroll-mt-20 bg-bandLight dark:bg-bandDark">
-        <div className="container mx-auto px-4 py-20 sm:py-28">
+        <div className="container mx-auto px-4 pb-20 pt-32 sm:pb-28 sm:pt-36">
           <div className="mx-auto max-w-6xl">
             {heading}
             <div className="mt-14">

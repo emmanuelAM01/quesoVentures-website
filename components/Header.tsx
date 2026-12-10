@@ -29,7 +29,7 @@ import { houseGradient } from "./livery";
 const NO_HEADER = ["/foundCode"];
 
 const NAV = [
-  { href: "/#tools", label: "Tools", dot: true },
+  { href: "/tools", label: "Tools", dot: true },
   { href: "/report-card", label: "Report Card" },
   { href: "/about", label: "About" },
 ] as const;
@@ -46,12 +46,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  // Tools is a place on the home page now ("/#tools"); it is still the
-  // current item on the tool pages that remain.
-  const isCurrent = (href: string) => {
-    const base = href === "/#tools" ? "/tools" : href;
-    return pathname === base || (pathname?.startsWith(`${base}/`) ?? false);
-  };
+  // Tools is the catalog page (/tools) and every tool page under it.
+  const isCurrent = (href: string) => pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
 
   // Light or dark by what is under the bar, and a firmer edge once scrolled.
   useEffect(() => {

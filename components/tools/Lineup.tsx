@@ -50,7 +50,7 @@ function OutcomeBlock({ outcome, detail, from }: { outcome: Outcome; detail: boo
         {detail && pack && (
           <li>
             <a
-              href="/#tools"
+              href="/tools"
               onClick={(e) => {
                 e.preventDefault();
                 openGetStarted(`pack:${pack.key}`, from);
