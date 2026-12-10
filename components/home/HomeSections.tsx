@@ -8,7 +8,7 @@ import HeroSearch from "components/home/HeroSearch";
 import WebsiteChart from "components/home/WebsiteChart";
 import { SERIES } from "components/home/series";
 import { houseGradient } from "components/livery";
-import NetworkTiles from "components/home/NetworkTiles";
+import NetworkMap from "components/home/NetworkMap";
 import { formatGrowth } from "components/formatGrowth";
 import type { ReportCard } from "lib/reportCard";
 
@@ -28,11 +28,11 @@ export function CompanyHero() {
       <div className="container relative mx-auto px-4 pb-20 pt-16 sm:pt-24">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <h1 className="text-5xl font-extralight leading-[0.98] tracking-tight text-balance text-[#3A3F4B] sm:text-6xl xl:text-7xl dark:text-white">
+            <h1 className="bg-gradient-to-br from-[#1C1F27] via-[#3A2A30] to-[#9A1B1B] bg-clip-text pb-2 text-5xl font-light leading-[0.98] tracking-[-0.035em] text-balance text-transparent sm:text-6xl xl:text-7xl dark:bg-none dark:font-extralight dark:tracking-tight dark:text-white">
               {HOME.hero.headline}
             </h1>
             <span aria-hidden className="mt-8 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
-            <p className="mt-8 text-2xl font-light leading-snug tracking-tight text-[#5C6270] sm:text-3xl dark:text-white/85">{HOME.hero.sub}</p>
+            <p className="mt-8 text-2xl font-light leading-snug tracking-tight text-[#4F5562] sm:text-3xl dark:text-white/85">{HOME.hero.sub}</p>
             <div className="mt-10">
               <SignUpButton from="hero" label={HOME.hero.button} />
             </div>
@@ -46,8 +46,8 @@ export function CompanyHero() {
 
 /**
  * Join the network: the free account sold as access, not as a list of
- * freebies (his call, 2026-12-10). Beside it, the tools as plain tiles with
- * the Queso mark, one of them always working (NetworkTiles). Then the banner to the
+ * freebies (his call, 2026-12-10). Beside it, the network itself: the Queso
+ * mark in the middle and every tool around it (NetworkMap). Then the banner to the
  * catalog for the owner who already knows.
  */
 export function StartFree() {
@@ -66,7 +66,7 @@ export function StartFree() {
             <p className="mt-5 text-base font-light text-lightTextMuted dark:text-darkTextMuted">{n.smallPrint}</p>
           </Reveal>
 
-          <NetworkTiles />
+          <NetworkMap />
         </div>
       </section>
 
