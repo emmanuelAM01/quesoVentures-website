@@ -171,7 +171,7 @@ export function FounderLine() {
   );
 }
 
-/** The catalog page's band under the tools: all of it, the Queso Plan. */
+/** The catalog page's band under the tools: all of it, the Queso Essentials. */
 export function QuesoPlanBand() {
   const p = CATALOG.plan;
   return (

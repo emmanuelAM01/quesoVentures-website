@@ -107,7 +107,7 @@ export function siteCopy({ city }: PlaceContext = {}) {
        *
        * Do not reintroduce "one plan", "everything", or "all included" here.
        */
-      heading: "Your Queso Plan",
+      heading: "Your Queso Essentials",
       amount: PRICING.monthlyLabel,
       period: "/ month",
       // "No hourly billing" had to go: tech help is billed hourly. It was

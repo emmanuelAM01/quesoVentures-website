@@ -6,7 +6,7 @@ House rules: no dashes of any kind, no exclamation points, no emojis, short stat
 | What you see | File | What to look for |
 |---|---|---|
 | **Homepage**: headline, the sample businesses in the phone, Join the Queso Network (`network`), the catalog banner, the report card title and subtitle, founder line, the top bar button | `copy/home.ts` | `HOME`, top to bottom, in page order |
-| **Catalog page** (/tools): heading, the goal buttons, the set cards, Not on the list, the Queso Plan band | `copy/home.ts` | `CATALOG` |
+| **Catalog page** (/tools): heading, the goal buttons, the set cards, Not on the list, the Queso Essentials band | `copy/home.ts` | `CATALOG` |
 | Prices ($500 plan, $50 hosting, $200 Queso SEO) | `copy/home.ts` | `PRICES` at the top |
 | Every tool: names, one-liners, points, questions, prices | `components/catalog.ts` | `PRODUCTS` (one block per tool) |
 | The goals (Get found online, Get people calling...) and their lines | `components/catalog.ts` | `OUTCOMES` |

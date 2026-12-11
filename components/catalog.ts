@@ -132,7 +132,7 @@ export const PRODUCTS: Product[] = [
     name: "Website",
     outcome: "found",
     built: true,
-    // The website and Queso SEO on their own (2026-12-10). The Queso Plan is
+    // The website and Queso SEO on their own (2026-12-10). The Queso Essentials is
     // this plus $200 for everything else. Bought in the portal, after a free
     // account, with the same onboarding as the plan.
     list: 300,
@@ -176,7 +176,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         q: "What does it cost?",
-        a: "$300 a month for the website and getting you found on Google and in AI answers. The Queso Plan adds the tools I build for your business. No setup fee.",
+        a: "$300 a month for the website and getting you found on Google and in AI answers.",
       },
       {
         q: "How does this start?",

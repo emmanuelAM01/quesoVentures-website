@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 /**
  * The catalog: every tool by what it gets you (OutcomeCatalog), then all of
- * it as the Queso Plan. The homepage's banner sends the owner who already knows what
+ * it as the Queso Essentials. The homepage's banner sends the owner who already knows what
  * they want here. A tool's old address (/tools/booking) lands here as
  * /tools?tool=booking and opens that tool.
  */

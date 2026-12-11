@@ -15,7 +15,7 @@ export const PRICES = {
   /** After the plan: keep the site up as it is. */
   hosting: 50,
   /** After the plan: keep the site up and keep it getting worked on. */
-  quesoSeo: 200,
+  quesoSeo: 300,
 };
 
 export const HOME = {
@@ -96,7 +96,7 @@ export const HOME = {
 /** The catalog page (/tools). The tools themselves are in components/catalog.ts. */
 export const CATALOG = {
   title: "The Catalog | Queso Ventures",
-  description: "Every Queso Ventures tool, by what it gets you. Pick one, get a set, or get all of it with the Queso Plan.",
+  description: "Every Queso Ventures tool, by what it gets you. Pick one, get a set, or get all of it with the Queso Essentials.",
   heading: "What do you need?",
   line: "Pick what you want more of. Every tool runs on its own.",
   /** The first button in the row of goals. */
@@ -119,7 +119,7 @@ export const CATALOG = {
   plan: {
     /** Centred on top of the card. */
     lead: "The Most Popular",
-    name: "The Queso Plan.",
+    name: "The Queso Essentials.",
     perMonth: "/ month",
     points: [
       "A website that is built to work for you (no templates)",
@@ -129,6 +129,6 @@ export const CATALOG = {
       "Suggested AI replies for every customer inquiry.",
     ],
     smallPrint: `No contract. If you stop the plan, keep your website up for small monthly fee.`,
-    button: "Start with The Queso Plan",
+    button: "Start with The Queso Essentials",
   },
 };
