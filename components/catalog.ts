@@ -129,11 +129,12 @@ export const PRODUCTS: Product[] = [
   {
     key: "website",
     slug: "website",
-    name: "Website",
+    name: "Queso Websites",
     outcome: "found",
     built: true,
-    // The website and Queso SEO on their own (2026-12-10). The Queso Essentials is
-    // this plus $200 for everything else. Bought in the portal, after a free
+    // Queso Websites: the website, with Queso SEO built in (2026-12-10). One
+    // name, the same one on every Stripe receipt. The Queso Essentials is this
+    // plus $200 for everything else. Bought in the portal, after a free
     // account, with the same onboarding as the plan.
     list: 300,
     client: null,

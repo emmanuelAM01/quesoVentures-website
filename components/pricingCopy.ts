@@ -39,7 +39,7 @@ export const PRICING = {
   pauseDays: 5,
   /** HOSTING_ONLY_PRICE: keeping the site up after the plan ends. Also in copy/home.ts PRICES. */
   hostingOnly: "$50",
-  /** QUESO_SEO_PRICE: keeping the site up and worked on after the plan ends. */
+  /** QUESO_SEO_PRICE: keeping the site up and worked on after the plan ends, which is Queso Websites. */
   quesoSeo: "$300",
 } as const;
 
