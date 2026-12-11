@@ -50,6 +50,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${BASE}/cohort`,
+      lastModified: sourceDate("/cohort"),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    },
+    {
       // The data under it changes daily, so the page's own file date says
       // nothing about freshness. Weekly is what Google should expect.
       url: `${BASE}/report-card`,

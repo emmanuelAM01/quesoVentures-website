@@ -32,6 +32,7 @@ const NAV = [
   { href: "/tools", label: "Tools", dot: true },
   { href: "/report-card", label: "Report Card" },
   { href: "/about", label: "About" },
+  { href: "/cohort", label: "Cohort" },
 ] as const;
 
 const navLinkClass =
