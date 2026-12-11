@@ -4,7 +4,7 @@ import { openGetStarted } from "components/GetStarted";
 import type { Placement } from "components/analytics";
 
 /**
- * Get it: opens the Get Started panel at this tool (or bundle, "pack:key").
+ * Get it: opens the Get Started panel at this tool.
  * Every buy button on the site is this, so there is one way to order.
  * Without a key it opens the menu, which is the home's Get Started.
  */

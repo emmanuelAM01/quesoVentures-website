@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import QuesoMark from "components/QuesoMark";
 import { openGetStarted } from "components/GetStarted";
-import { OUTCOMES, packFor, productsFor, type Outcome, type Product } from "components/catalog";
+import { OUTCOMES, productsFor, type Outcome, type Product } from "components/catalog";
 
 /*
  * The layout tells the story (his call, 2026-12-10): Queso in the middle,
@@ -52,11 +52,8 @@ const EDGES: [number, number][] = [
   ...TOOL_POINTS.map((t, i) => [T0 + i, O0 + OUTCOMES.findIndex((o) => o.key === t.tool.outcome)] as [number, number]),
 ];
 
-/** Where an outcome goes when tapped: its set if it has one, else its tool. */
-const outcomeTarget = (o: Outcome) => {
-  const pack = packFor(o.key);
-  return pack ? `pack:${pack.key}` : productsFor(o.key)[0]?.key;
-};
+/** Where an outcome goes when tapped: its first tool. */
+const outcomeTarget = (o: Outcome) => productsFor(o.key)[0]?.key;
 
 /** Thermal ramp in the house paints: cool rosso, then orion, then modena. */
 const RAMP: [number, [number, number, number]][] = [

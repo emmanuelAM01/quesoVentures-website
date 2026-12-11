@@ -17,7 +17,8 @@ import type { DemoId } from "components/StudiosDemos";
  * is straightened out, and real numbers instead of napkin math. Each outcome
  * is a department of the catalog.
  *
- * `list` is what anybody pays a month; `client` is the Queso client price.
+ * `list` is what anybody pays a month: one price for everybody, every tool
+ * $50, $100 or $200 (his call, 2026-12-11).
  * `built` false is still sold honestly: the page says it is built to order,
  * and an ask is what gets it built.
  *
@@ -28,11 +29,11 @@ import type { DemoId } from "components/StudiosDemos";
  */
 
 /**
- * Checkout lives on the portal, which knows who is asking: a signed-in Queso
- * client gets their price, anybody else the list price, and paying switches
- * the tool on with nobody in the loop. Only built tools and bundles of built
- * tools have a `buyUrl`; everything else keeps the ask. The keys are the
- * portal's product keys (Deliveries is delivery_fee_calculator there).
+ * Checkout lives on the portal, and paying switches the tool on with nobody
+ * in the loop. Only built tools have a `buyUrl`; everything else keeps the
+ * ask. There are no bundles (dropped 2026-12-11): one price per tool. The
+ * keys are the portal's product keys (Deliveries is delivery_fee_calculator
+ * there).
  */
 const CHECKOUT = "https://portal.quesoventures.com/api/checkout";
 
@@ -96,10 +97,8 @@ export type Product = {
   built: boolean;
   /** Monthly, for anybody. Null when it is not sold by the month. */
   list: number | null;
-  /** Monthly, for a Queso client. Null with a `clientNote` when it is included. */
-  client: number | null;
-  /** Said where a client price would go, when there is none. */
-  clientNote?: string;
+  /** Said where the price would go, when there is none ("Free"). */
+  priceNote?: string;
   /** For the tools billed by use: what the monthly price covers. */
   usage?: string;
   /** The small print under a price, when there is some. */
@@ -137,7 +136,6 @@ export const PRODUCTS: Product[] = [
     // plus $200 for everything else. Bought in the portal, after a free
     // account, with the same onboarding as the plan.
     list: 300,
-    client: null,
     terms: "No setup fee. Month to month, no minimum.",
     accent: "#0690FF",
     demo: "website",
@@ -201,8 +199,7 @@ export const PRODUCTS: Product[] = [
     outcome: "calling",
     built: false,
     list: 200,
-    client: 150,
-    usage: "300 call minutes a month, then 50 cents a minute.",
+    usage: "Includes 100 calls a month, about 5 minutes each. Every 50 more are $50.",
     accent: "#C4161C",
     demo: "frontdesk",
     line: "Answers your phone when you cannot, and books the job.",
@@ -236,8 +233,7 @@ export const PRODUCTS: Product[] = [
     name: "Website Chat",
     outcome: "calling",
     built: false,
-    list: 60,
-    client: 30,
+    list: 50,
     accent: "#A855F7",
     demo: "chat",
     line: "Answers questions on your site the way you would, at 2am.",
@@ -258,7 +254,7 @@ export const PRODUCTS: Product[] = [
     ],
     seoTitle: "AI Website Chat for Small Businesses | Website Chat",
     seoDescription:
-      "A chat on your website that answers questions the way you would, from your own hours, prices and policies. $60 a month.",
+      "A chat on your website that answers questions the way you would, from your own hours, prices and policies. $50 a month.",
   },
   {
     key: "booking",
@@ -266,8 +262,7 @@ export const PRODUCTS: Product[] = [
     name: "Booking",
     outcome: "calling",
     built: false,
-    list: 40,
-    client: 20,
+    list: 50,
     accent: "#0690FF",
     demo: "booking",
     line: "They pick a time, get a reminder, and show up.",
@@ -288,7 +283,7 @@ export const PRODUCTS: Product[] = [
     ],
     seoTitle: "Online Booking for Small Businesses | Booking",
     seoDescription:
-      "Customers pick a time online, get a reminder, and show up. Fewer no shows, no phone tag. $40 a month.",
+      "Customers pick a time online, get a reminder, and show up. Fewer no shows, no phone tag. $50 a month.",
   },
   {
     key: "quotes",
@@ -297,8 +292,7 @@ export const PRODUCTS: Product[] = [
     name: "Instant Quotes",
     outcome: "calling",
     built: true,
-    list: 40,
-    client: 20,
+    list: 50,
     accent: "#FEA700",
     demo: "quotes",
     line: "Customers see a price range and send you their info.",
@@ -320,7 +314,7 @@ export const PRODUCTS: Product[] = [
     ],
     seoTitle: "Instant Price Quotes for Your Website | Instant Quotes",
     seoDescription:
-      "Customers pick what they need, see your price range right away, and send you their info. More quote requests, less back and forth. $40 a month.",
+      "Customers pick what they need, see your price range right away, and send you their info. More quote requests, less back and forth. $50 a month.",
   },
 
   // ── Get people walking back in ─────────────────────────────────────────────
@@ -332,7 +326,6 @@ export const PRODUCTS: Product[] = [
     outcome: "returning",
     built: true,
     list: 100,
-    client: 50,
     accent: "#FEA700",
     demo: "rewards",
     line: "A punch card on their phone, and a text when a reward is close.",
@@ -368,8 +361,7 @@ export const PRODUCTS: Product[] = [
     name: "Email Newsletter",
     outcome: "returning",
     built: true,
-    list: 60,
-    client: 30,
+    list: 50,
     accent: "#7DC23B",
     demo: "newsletter",
     line: "Deals and news, sent to everybody who signed up.",
@@ -391,7 +383,7 @@ export const PRODUCTS: Product[] = [
     ],
     seoTitle: "Email Newsletter for Small Businesses | Email Newsletter",
     seoDescription:
-      "Customers sign up with a QR code at the counter. You write the week's deal in minutes and send it to everybody. $60 a month.",
+      "Customers sign up with a QR code at the counter. You write the week's deal in minutes and send it to everybody. $50 a month.",
   },
 
   // ── Find new customers ────────────────────────────────────────────────────
@@ -403,7 +395,6 @@ export const PRODUCTS: Product[] = [
     outcome: "leads",
     built: true,
     list: 200,
-    client: 150,
     usage: "About 250 new leads a month.",
     accent: "#FF2800",
     demo: "leads",
@@ -437,7 +428,6 @@ export const PRODUCTS: Product[] = [
     outcome: "organized",
     built: true,
     list: 100,
-    client: 50,
     accent: "#7692A5",
     demo: "organization",
     line: "Every customer, lead and vendor in one place, and where each one stands.",
@@ -468,11 +458,11 @@ export const PRODUCTS: Product[] = [
     name: "Forms",
     outcome: "organized",
     built: true,
-    // Free with every account since 2026-12-10 (portal sign-up); clientNote is
-    // what the catalog shows where the price would be.
+    // Free with every account since 2026-12-10 (portal sign-up); priceNote is
+    // what the catalog shows where the price would be. AI replies to every
+    // answer are AI Form Replies, $50 a month (in the portal).
     list: null,
-    client: null,
-    clientNote: "Free",
+    priceNote: "Free",
     accent: "#7DC23B",
     demo: "forms",
     line: "A form and a QR code. Every answer lands in your email.",
@@ -480,7 +470,7 @@ export const PRODUCTS: Product[] = [
       "Sign ups, quotes, waivers, applications.",
       "A QR code to print and a link to share.",
       "Every answer goes to your email and your customer list.",
-      "A reply drafted for you, ready to send.",
+      "Add AI replies for $50 a month, and a reply is drafted for every answer.",
     ],
     questions: [
       {
@@ -489,12 +479,12 @@ export const PRODUCTS: Product[] = [
       },
       {
         q: "How do I answer website form submissions faster?",
-        a: "Forms drafts the reply for you from what you told me about your business. You read it, change what you want, and send.",
+        a: "Add AI replies to your forms, and a reply is drafted for you from what you told me about your business. You read it, change what you want, and send.",
       },
     ],
     seoTitle: "Online Forms with a QR Code for Small Businesses | Forms",
     seoDescription:
-      "Sign ups, quotes, waivers and applications. A form, a link and a QR code, every answer in your email, a reply drafted for you. $20 a month.",
+      "Sign ups, quotes, waivers and applications. A form, a link and a QR code, every answer in your email. Free, with AI replies to every answer for $50 a month.",
   },
   {
     key: "invoicing",
@@ -503,7 +493,6 @@ export const PRODUCTS: Product[] = [
     outcome: "organized",
     built: false,
     list: 50,
-    client: 30,
     accent: "#FFD100",
     demo: "invoicing",
     line: "Sends the bill, and chases it when nobody pays.",
@@ -536,8 +525,7 @@ export const PRODUCTS: Product[] = [
     outcome: "organized",
     built: false,
     list: 200,
-    client: 150,
-    usage: "300 call minutes a month, then 50 cents a minute.",
+    usage: "Includes 100 calls a month, about 5 minutes each. Every 50 more are $50.",
     accent: "#0690FF",
     demo: "outreach",
     line: "Makes the calls you keep putting off. Confirmations, vendors, missing details.",
@@ -570,16 +558,17 @@ export const PRODUCTS: Product[] = [
     outcome: "numbers",
     built: true,
     list: 100,
-    client: 50,
-    usage: "Up to 15 bank connections. Past that, $10 a month for every 2 more ($5 for Queso clients).",
+    usage: "Includes 10 bank connections. Each one after that is $10 a month.",
     accent: "#7692A5",
     demo: "qrs",
-    line: "Every account in one place, and what your month really looks like.",
+    // Goals first (his call, 2026-12-11): every finance app shows where the
+    // money stands; this one starts from what the owner wants for themselves.
+    line: "Tell it what you want, and it shows how your business gets you there.",
     points: [
+      "Tell it what you are working toward: a bigger space, a new truck, your kid's music school.",
+      "It tells you what that takes in your terms: how many more jobs or customers a month gets you there.",
       "Connect your bank accounts and cards once. Every charge comes in on its own.",
       "Tags your charges business or personal on its own. Fix one once, and it remembers.",
-      "What came in, what went out, and where it went, month by month.",
-      "What is left over in a typical month, and what it takes to hit a goal.",
       "It only reads. Nothing in it can move your money.",
     ],
     questions: [
@@ -598,7 +587,7 @@ export const PRODUCTS: Product[] = [
     ],
     seoTitle: "See Where Your Business Money Goes | Queso Revenue System",
     seoDescription:
-      "Every bank account and card in one place, sorted month by month, and what your month really looks like. Read only. $100 a month.",
+      "Tell it what you want, a new truck or a bigger space, and see how your business gets you there. Every bank account in one place. Read only. $100 a month.",
   },
   {
     key: "delivery",
@@ -608,7 +597,6 @@ export const PRODUCTS: Product[] = [
     outcome: "numbers",
     built: true,
     list: 50,
-    client: 30,
     accent: "#E64A37",
     demo: "delivery",
     line: "A real delivery price, the route, and the link the driver gets.",
@@ -633,63 +621,6 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export type Pack = {
-  key: string;
-  outcome: OutcomeKey;
-  line: string;
-  products: string[];
-  list: number;
-  client: number;
-  buyUrl?: string;
-};
-
-/**
- * The complete experience for an outcome: every tool on its shelf, for less
- * than buying them one at a time. Mirrors PACKS in the portal.
- *
- * It leads its outcome everywhere it shows (the Tools page, Get Started, the
- * portal): owners buy the result, and the tools are how. Every tool is still
- * sold on its own, cheap enough to switch on without a conversation.
- */
-export const PACKS: Pack[] = [
-  {
-    key: "calling",
-    outcome: "calling",
-    line: "Every call picked up, every question on your site answered, every price quoted, and all of it booked onto one calendar.",
-    // Every tool on the shelf, so the struck one-at-a-time total is exactly
-    // the prices listed under it ($340, $220 for a client).
-    products: ["frontdesk", "chat", "booking", "quotes"],
-    list: 270,
-    client: 180,
-  },
-  {
-    key: "regulars",
-    buyUrl: `${CHECKOUT}/regulars`,
-    outcome: "returning",
-    line: "Punch cards and the emails, to the same list of regulars.",
-    products: ["rewards", "email"],
-    list: 120,
-    client: 60,
-  },
-  {
-    key: "organized",
-    outcome: "organized",
-    line: "Everyone you do business with in one place, the forms that fill it, and the invoices that get you paid.",
-    products: ["organization", "forms", "invoicing"],
-    list: 140,
-    client: 70,
-  },
-  {
-    key: "numbers",
-    buyUrl: `${CHECKOUT}/numbers`,
-    outcome: "numbers",
-    line: "Where your money goes every month, and a real price on every delivery.",
-    products: ["revenue", "delivery"],
-    list: 120,
-    client: 60,
-  },
-];
-
 /**
  * No tool has a page of its own on the site anymore (his call, 2026-12-10):
  * every tool opens in the Get Started panel, and nothing links to a tool page.
@@ -704,7 +635,6 @@ export const hasFullPage = (p: { slug: string }) => FULL_PAGE.has(p.slug);
 
 export const outcomeBy = (key: OutcomeKey) => OUTCOMES.find((o) => o.key === key)!;
 export const productsFor = (outcome: OutcomeKey) => PRODUCTS.filter((p) => p.outcome === outcome);
-export const packFor = (outcome: OutcomeKey) => PACKS.find((p) => p.outcome === outcome);
 export const productBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 export const productByKey = (key: string) => PRODUCTS.find((p) => p.key === key);
 
@@ -729,40 +659,9 @@ export function priceLabel(p: { list: number | null }) {
   return p.list != null ? `$${p.list} / month` : "";
 }
 
-/** "$50 for Queso clients", or its stand in. Null when there is nothing to say. */
-export function clientLabel(p: { client: number | null; clientNote?: string }) {
-  if (p.client != null) return `$${p.client} for Queso clients`;
-  return p.clientNote ?? null;
-}
-
 /**
- * A bundle is named for its outcome ("Get people calling"), and where the
- * outcome is already the heading, by its count ("All 4"). It used to be "The
- * complete experience to ...", which on a page of departments said the same
- * four words six times.
- */
-export function packTitle(pack: Pack): string {
-  return outcomeBy(pack.outcome).label;
-}
-
-/** "all 4", or "both" for two, which reads better than "all 2". Lowercase; capitalize at the start of a line. */
-export const allOf = (n: number) => (n === 2 ? "both" : `all ${n}`);
-
-/** "All 4": a bundle under its own outcome's heading. */
-export const packCount = (pack: Pack) => {
-  const s = allOf(pack.products.length);
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
-
-/** "Inbound Calls, Website Chat, Booking and Instant Quotes." */
-export function packContents(pack: Pack): string {
-  const names = pack.products.map((k) => productByKey(k)?.name).filter(Boolean) as string[];
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join("");
-}
-
-/**
- * Anything that can be ordered: a tool, or a bundle ("pack:calling"). What
- * the Get Started panel needs to show it and send it somewhere.
+ * Anything that can be ordered: what the Get Started panel needs to show a
+ * tool and send it somewhere.
  */
 export type Orderable = {
   key: string;
@@ -773,27 +672,11 @@ export type Orderable = {
   accent: string;
   buyUrl?: string;
   isWebsite: boolean;
-  /** A bundle: what is in it, said as a sentence. */
-  contents?: string;
-  /** A tool: the whole product, for the panel to show what you get. */
+  /** The whole product, for the panel to show what you get. */
   product?: Product;
 };
 
 export function orderable(key: string): Orderable | undefined {
-  if (key.startsWith("pack:")) {
-    const pack = PACKS.find((p) => p.key === key.slice(5));
-    if (!pack) return undefined;
-    return {
-      key,
-      name: packTitle(pack),
-      line: pack.line,
-      list: pack.list,
-      accent: outcomeBy(pack.outcome).accent,
-      buyUrl: pack.buyUrl,
-      isWebsite: false,
-      contents: packContents(pack),
-    };
-  }
   const p = productByKey(key);
   if (!p) return undefined;
   return { key: p.key, name: p.name, line: p.line, list: p.list, usage: p.usage, accent: p.accent, buyUrl: p.buyUrl, isWebsite: p.key === "website", product: p };

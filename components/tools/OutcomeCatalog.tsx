@@ -9,13 +9,10 @@ import { houseGradient } from "components/livery";
 import { CATALOG } from "copy/home";
 import {
   OUTCOMES,
-  packFor,
-  packContents,
   productByKey,
   productsFor,
   type Outcome,
   type OutcomeKey,
-  type Pack,
   type Product,
 } from "components/catalog";
 
@@ -25,11 +22,10 @@ import {
  *
  * One screen to scan, nothing pinned, nothing to scroll through one at a
  * time. A row of goals at the top filters the page; under each goal, its
- * tools as cards with the tool running on them, and the set of all of them
- * as one more card in the same row, so a bundle is never a second copy of
- * the catalog. The last card is for whatever is not on the list.
+ * tools as cards with the tool running on them, each with one price (no
+ * sets since 2026-12-11). The last card is for whatever is not on the list.
  *
- * Every card opens the tool (or the set) in the Get Started panel.
+ * Every card opens the tool in the Get Started panel.
  * Every word is in copy/home.ts (CATALOG) and components/catalog.ts.
  */
 export default function OutcomeCatalog() {
@@ -117,15 +113,10 @@ function Chip({
   );
 }
 
-/** One goal: its name and line, then its tools and its set, side by side. */
+/** One goal: its name and line, then its tools side by side. */
 function Goal({ outcome }: { outcome: Outcome }) {
   const tools = productsFor(outcome.key);
-  const pack = packFor(outcome.key);
-  // On three columns, the set stretches to finish its row instead of leaving a hole.
-  const left = (tools.length + (pack ? 1 : 0)) % 3;
-  const setSpan =
-    left === 1 ? "lg:col-span-3" : left === 2 ? "lg:col-span-2" : "";
-  const alone = tools.length === 1 && !pack;
+  const alone = tools.length === 1;
   return (
     <section id={outcome.key} className="scroll-mt-44 pt-16 sm:pt-20">
       <span
@@ -143,7 +134,6 @@ function Goal({ outcome }: { outcome: Outcome }) {
         {tools.map((t) => (
           <ToolCard key={t.key} tool={t} wide={alone} />
         ))}
-        {pack && <SetCard pack={pack} outcome={outcome} span={setSpan} />}
       </div>
     </section>
   );
@@ -154,7 +144,7 @@ const CARD =
 
 /** A tool: running on its own little screen, then its name, line and price. */
 function ToolCard({ tool, wide = false }: { tool: Product; wide?: boolean }) {
-  const price = tool.list != null ? `$${tool.list}` : (tool.clientNote ?? "");
+  const price = tool.list != null ? `$${tool.list}` : (tool.priceNote ?? "");
   return (
     <button
       type="button"
@@ -197,97 +187,6 @@ function ToolCard({ tool, wide = false }: { tool: Product; wide?: boolean }) {
           </span>
           <span className="text-[15px] font-semibold text-lightText transition-transform group-hover:translate-x-1 dark:text-darkText">
             {CATALOG.toolButton} <span aria-hidden>→</span>
-          </span>
-        </div>
-      </div>
-    </button>
-  );
-}
-
-/** The set: every tool in the goal together, on the goal's own colour. */
-function SetCard({
-  pack,
-  outcome,
-  span = "",
-}: {
-  pack: Pack;
-  outcome: Outcome;
-  span?: string;
-}) {
-  const tools = pack.products
-    .map((k) => productByKey(k))
-    .filter(Boolean) as Product[];
-  // Stretched across two or three columns: room for the tools themselves, fanned out.
-  const wide = span !== "";
-  const fan = tools.slice(0, 3);
-  return (
-    <button
-      type="button"
-      onClick={() => openGetStarted(`pack:${pack.key}`, "tools")}
-      aria-haspopup="dialog"
-      className={`${CARD} relative bg-[#0B0D12] p-7 text-white hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-9 ${span}`}
-    >
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ backgroundColor: outcome.accent }}
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(ellipse 90% 60% at 100% 0%, ${outcome.accent}40, transparent 65%)`,
-        }}
-      />
-      {wide && (
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block">
-          {fan.map((t, i) => (
-            <div
-              key={t.key}
-              className="absolute w-[15rem] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2"
-              style={{
-                left: `${4 + i * 17}%`,
-                top: `${18 + (i % 2) * 12}%`,
-                transform: `rotate(${(i - (fan.length - 1) / 2) * 5}deg)`,
-                zIndex: i,
-              }}
-            >
-              <ProductShot product={t} size="sm" />
-            </div>
-          ))}
-        </div>
-      )}
-      <div className={`relative flex flex-1 flex-col ${wide ? "lg:max-w-[48%]" : ""}`}>
-        <div className="flex flex-wrap gap-2">
-          {tools.map((t) => (
-            <span
-              key={t.key}
-              className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-3 py-1 text-sm text-white/85"
-            >
-              <span
-                aria-hidden
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: t.accent }}
-              />
-              {t.name}
-            </span>
-          ))}
-        </div>
-        <p className="mt-8 text-3xl font-extralight leading-tight tracking-tight">
-          {tools.length === 2 ? "Both" : `All ${tools.length}`}{" "}
-          {CATALOG.bundle.together}
-        </p>
-        <p className="mt-3 text-base font-light leading-relaxed text-white/65">
-          {pack.line}
-        </p>
-        <p className="sr-only">{packContents(pack)}</p>
-        <div className="mt-auto flex items-baseline justify-between gap-4 pt-8">
-          <span className="text-lg font-light tabular-nums">
-            ${pack.list}
-            <span className="text-sm text-white/55"> / month</span>
-          </span>
-          <span className="whitespace-nowrap text-[15px] font-semibold transition-transform group-hover:translate-x-1">
-            {CATALOG.bundle.button} <span aria-hidden>→</span>
           </span>
         </div>
       </div>

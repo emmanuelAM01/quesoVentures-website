@@ -101,11 +101,6 @@ export const CATALOG = {
   line: "Pick what you want more of. Every tool runs on its own.",
   /** The first button in the row of goals. */
   everything: "Everything",
-  /** The card in each goal that has every tool in it together. */
-  bundle: {
-    together: "together",
-    button: "Get the set",
-  },
   /** What each tool card says on hover and for its button. */
   toolButton: "See it",
   /** The last card. */

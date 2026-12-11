@@ -13,8 +13,6 @@ import { houseGradient } from "components/livery";
 import {
   OUTCOMES,
   orderable,
-  packCount,
-  packFor,
   priceLabel,
   productByKey,
   productsFor,
@@ -219,8 +217,7 @@ export default function GetStartedPanel() {
 
 /**
  * Every tool, as one flat list under what it is for: a name, a price, a tap.
- * A need with more than one tool ends on its bundle, the same row with the
- * one at a time total struck beside it.
+ * One price per tool, no sets (2026-12-11).
  *
  * It used to be six folded rows named for the needs, each priced as a bundle,
  * with the tools hidden inside until you opened one. Nobody tapping Get
@@ -243,7 +240,6 @@ function Menu({ onPick, onAsk }: { onPick: (key: string) => void; onAsk: () => v
   return (
     <div className="space-y-7 pt-2">
       {OUTCOMES.map((o) => {
-        const pack = packFor(o.key);
         return (
           <section key={o.key}>
             <p className="flex items-center gap-2.5 text-sm text-lightTextMuted dark:text-darkTextMuted">
@@ -260,15 +256,6 @@ function Menu({ onPick, onAsk }: { onPick: (key: string) => void; onAsk: () => v
                   </button>
                 </li>
               ))}
-              {pack && (
-                <li>
-                  <button type="button" onClick={() => onPick(`pack:${pack.key}`)} className={row}>
-                    <span className={`${name} font-normal`}>{packCount(pack)} together</span>
-                    {price(pack.list)}
-                    {caret}
-                  </button>
-                </li>
-              )}
             </ul>
           </section>
         );
@@ -322,7 +309,6 @@ function ToolStep({ tool, onAsk, onLeave }: { tool: Orderable; onAsk: () => void
         <span aria-hidden className="h-[3px] w-10 shrink-0 rounded-full" style={{ backgroundColor: tool.accent }} />
       </div>
       <p className="mt-2 text-lg font-light leading-relaxed text-lightTextMuted dark:text-darkTextMuted">{tool.line}</p>
-      {tool.contents && <p className="mt-3 text-base font-light text-lightText dark:text-darkText">{tool.contents}.</p>}
 
       <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-2xl font-light tabular-nums">{priceLabel(tool)}</span>
@@ -406,7 +392,7 @@ function AskStep({ tool, business, onClose }: { tool?: Orderable; business?: Sta
           : "Tell me what slows your week down. Every tool here started that way."}
       </p>
       <ContactForm
-        topic={tool ? (tool.contents ? `${tool.name} (${tool.contents})` : tool.name) : undefined}
+        topic={tool ? tool.name : undefined}
         prefillBusiness={business?.label}
         prefillBusinessName={business?.name}
         prefillBusinessAddress={business?.address}

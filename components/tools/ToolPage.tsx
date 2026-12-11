@@ -7,7 +7,6 @@ import { houseGradient } from "components/livery";
 import ProductShot from "components/tools/ProductShot";
 import PriceTag from "components/tools/PriceTag";
 import GetIt from "components/tools/GetIt";
-import { Coupon } from "components/tools/Catalog";
 import { BUSINESS } from "components/businessInfo";
 import { EVEN_GRID, evenSpan } from "components/tools/evenGrid";
 import {
@@ -15,7 +14,6 @@ import {
   departmentNumber,
   itemNumber,
   outcomeBy,
-  packFor,
   productsFor,
   type Product,
 } from "components/catalog";
@@ -28,7 +26,7 @@ import {
  *   2. What you get, as numbered points.
  *   3. The questions owners actually type into Google, answered. This is the
  *      part search engines and AI assistants read, and why each tool has a page.
- *   4. What goes with it: the bundle it belongs to, or its neighbours.
+ *   4. What goes with it: its neighbours on the shelf.
  *   5. Ready when you are.
  */
 
@@ -120,12 +118,10 @@ export function ToolQuestions({ product }: { product: Product }) {
   );
 }
 
-/** The bundle this tool belongs to, or its neighbours on the shelf. */
+/** Its neighbours on the shelf. */
 export function GoesWellWith({ product }: { product: Product }) {
-  const pack = packFor(product.outcome);
-  const inPack = pack?.products.includes(product.key);
   const neighbours = productsFor(product.outcome).filter((p) => p.key !== product.key).slice(0, 3);
-  if (!inPack && neighbours.length === 0) return null;
+  if (neighbours.length === 0) return null;
   const dept = outcomeBy(product.outcome);
 
   return (
@@ -133,9 +129,6 @@ export function GoesWellWith({ product }: { product: Product }) {
       <div className="container mx-auto px-4 py-24 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-4xl font-extralight tracking-tight text-lightText sm:text-5xl dark:text-darkText">Goes well with</h2>
-          {pack && inPack ? (
-            <Coupon pack={pack} named current={product.key} />
-          ) : (
             <div className={`mt-14 ${EVEN_GRID} gap-x-10 gap-y-14`}>
               {neighbours.map((n, i) =>
                 neighbours.length === 1 ? (
@@ -163,7 +156,6 @@ export function GoesWellWith({ product }: { product: Product }) {
                 )
               )}
             </div>
-          )}
           <Link href="/tools" className={`${arrowTone("light")} mt-14`}>
             <ArrowMark size="sm" label={`${departmentNumber(dept)} ${dept.label}`} />
           </Link>
