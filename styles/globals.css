@@ -261,13 +261,18 @@
   }
 }
 
-/* QuesoMark: the holes pulse in turn while a tile is working, or on hover. */
-.queso-mark-hole { transform-box: fill-box; transform-origin: center; }
+/* QuesoMark: the holes twinkle in turn, each in its house colour, while a
+   tile is working or on hover. On the house gradient (.queso-mark-ink) they
+   twinkle in the line colour instead. */
+.queso-mark-hole { transform-box: fill-box; transform-origin: center; transition: fill 0.4s; }
 .queso-mark-on .queso-mark-hole,
-.group:hover .queso-mark .queso-mark-hole { animation: queso-hole 1.2s ease-in-out infinite; }
+.group:hover .queso-mark .queso-mark-hole { fill: var(--twinkle); animation: queso-hole 1.4s ease-in-out infinite; }
+.queso-mark-ink.queso-mark-on .queso-mark-hole,
+.group:hover .queso-mark-ink .queso-mark-hole { fill: currentColor; }
 @keyframes queso-hole {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  40% { transform: scale(0.35); opacity: 0.35; }
+  0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 0 transparent); }
+  45% { transform: scale(1.35); opacity: 1; filter: drop-shadow(0 0 2px var(--twinkle)); }
+  70% { transform: scale(0.6); opacity: 0.55; }
 }
 @media (prefers-reduced-motion: reduce) {
   .queso-mark-hole { animation: none !important; }

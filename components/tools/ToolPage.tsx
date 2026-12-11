@@ -35,7 +35,7 @@ import {
 export function ToolHero({ product }: { product: Product }) {
   const dept = outcomeBy(product.outcome);
   return (
-    <section data-dark-section className="relative -mt-[76px] flex min-h-[100svh] items-center overflow-hidden bg-[#0B0D12] pt-[76px]">
+    <section data-dark-section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden bg-[#0B0D12] pt-16">
       <div
         aria-hidden
         className="absolute inset-0"

@@ -103,13 +103,15 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
+      // The picked goal wears the house gradient (his call, 2026-12-10).
+      style={active ? { backgroundImage: houseGradient("to bottom right") } : undefined}
       className={`group flex w-36 shrink-0 flex-col items-start justify-between gap-6 rounded-2xl border p-4 text-left text-[15px] font-light leading-snug transition-all duration-300 lg:w-auto ${
         active
-          ? "border-transparent bg-[#0B0D12] text-white shadow-[0_24px_40px_-24px_rgba(15,26,42,0.6)] dark:bg-white dark:text-[#0B0D12]"
+          ? "border-transparent text-[#0B0D12] shadow-[0_24px_44px_-20px_rgba(212,0,0,0.55)]"
           : "border-lightText/10 bg-white/50 text-lightText hover:-translate-y-0.5 hover:border-lightText/30 dark:border-white/10 dark:bg-white/[0.02] dark:text-darkText dark:hover:border-white/25"
       }`}
     >
-      <QuesoMark active={active} className={`h-7 w-7 ${active ? "" : "opacity-40 group-hover:opacity-100"} transition-opacity`} />
+      <QuesoMark active={active} ink={active} className={`h-7 w-7 ${active ? "" : "opacity-40 group-hover:opacity-100"} transition-opacity`} />
       <span>{children}</span>
     </button>
   );
