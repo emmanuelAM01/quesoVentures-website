@@ -136,7 +136,7 @@ export default function PageHero({
     <section
       ref={section}
       data-dark-section
-      className={`relative -mt-16 flex min-h-[100svh] overflow-hidden bg-[#0B0D12] ${
+      className={`relative -mt-[76px] sm:-mt-20 flex min-h-[100svh] overflow-hidden bg-[#0B0D12] ${
         stackOnPhone ? "flex-col lg:flex-row lg:items-end" : "items-end"
       }`}
     >

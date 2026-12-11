@@ -3,63 +3,62 @@
 import { useEffect, useRef } from "react";
 import QuesoMark from "components/QuesoMark";
 import { openGetStarted } from "components/GetStarted";
-import { productByKey, type Product } from "components/catalog";
+import { OUTCOMES, packFor, productsFor, type Outcome, type Product } from "components/catalog";
 
-/**
- * Closest ring: the tools an owner meets first, at top, right, bottom, left.
- * Outer ring: the rest, in the gaps between them, so no two labels meet.
+/*
+ * The layout tells the story (his call, 2026-12-10): Queso in the middle,
+ * the tools on a ring around it, and the business outcomes at the ends. Every
+ * tool is wired to the centre and to the outcome it delivers, and to the
+ * tools beside it, so heat from one tool runs out to "Get people calling".
+ *
+ * Outcomes sit evenly around the outside, starting at the top. Each one's
+ * tools fan out on the inner ring around its angle.
  */
-const INNER = ["website", "frontdesk", "chat", "booking"];
-const OUTER = ["quotes", "rewards", "email", "leads", "organization", "forms", "invoicing", "revenue"];
-const R_IN = 23;
-const R_OUT = 39;
+const R_TOOL = 24;
+const R_OUTCOME = 37;
+const FAN = (14 * Math.PI) / 180; // between two tools of the same outcome
 
-/** Where the label sits: always on the far side of its dot. */
-type Side = "top" | "bottom" | "left" | "right";
-type Node = { tool: Product; x: number; y: number; side: Side };
+type Side = "top" | "bottom";
+type Point = { x: number; y: number; side: Side };
+type ToolPoint = Point & { tool: Product };
+type OutcomePoint = Point & { outcome: Outcome };
 
-function ring(keys: string[], radius: number, start: number): Node[] {
-  return keys
-    .map((k) => productByKey(k))
-    .filter((t): t is Product => Boolean(t))
-    .map((tool, i, all) => {
-      const a = start + (i / all.length) * Math.PI * 2;
-      const c = Math.cos(a);
-      const sn = Math.sin(a);
-      const side: Side = sn < -0.3 ? "top" : sn > 0.3 ? "bottom" : c > 0 ? "right" : "left";
-      return { tool, x: 50 + c * radius, y: 50 + sn * radius, side };
-    });
-}
+const at = (angle: number, radius: number): Point => {
+  const sn = Math.sin(angle);
+  return { x: 50 + Math.cos(angle) * radius, y: 50 + sn * radius, side: sn < 0 ? "top" : "bottom" };
+};
 
-const INNER_NODES = ring(INNER, R_IN, -Math.PI / 2);
-const OUTER_NODES = ring(OUTER, R_OUT, -Math.PI / 2 + Math.PI / 8);
-const TOOLS: Node[] = [...INNER_NODES, ...OUTER_NODES];
+const OUTCOME_POINTS: OutcomePoint[] = OUTCOMES.map((outcome, i) => ({
+  outcome,
+  ...at(-Math.PI / 2 + (i / OUTCOMES.length) * Math.PI * 2, R_OUTCOME),
+}));
 
-/** Point 0 is the centre; tools follow in TOOLS order. */
-const POINTS = [{ x: 50, y: 50 }, ...TOOLS];
-const nI = INNER_NODES.length;
-const nO = OUTER_NODES.length;
-const inner = (i: number) => 1 + ((i + nI) % nI);
-const outer = (i: number) => 1 + nI + ((i + nO) % nO);
+const TOOL_POINTS: ToolPoint[] = OUTCOMES.flatMap((o, i) => {
+  const centre = -Math.PI / 2 + (i / OUTCOMES.length) * Math.PI * 2;
+  const tools = productsFor(o.key);
+  return tools.map((tool, j) => ({ tool, ...at(centre + (j - (tools.length - 1) / 2) * FAN, R_TOOL) }));
+});
 
-/**
- * The wiring, so it reads as one network and not loose ends: the centre to
- * the inner ring, each ring to its neighbours, and every outer tool to the
- * two inner tools it sits between.
- */
+/** Index 0 is the centre, then the tools, then the outcomes. */
+const POINTS = [{ x: 50, y: 50 }, ...TOOL_POINTS, ...OUTCOME_POINTS];
+const T0 = 1;
+const O0 = 1 + TOOL_POINTS.length;
+const isTool = (i: number) => i >= T0 && i < O0;
+
 const EDGES: [number, number][] = [
-  ...INNER_NODES.map((_, i) => [0, inner(i)] as [number, number]),
-  ...INNER_NODES.map((_, i) => [inner(i), inner(i + 1)] as [number, number]),
-  ...OUTER_NODES.map((_, i) => [outer(i), outer(i + 1)] as [number, number]),
-  // Outer i sits between inner floor(i/2) and the one after it.
-  ...OUTER_NODES.flatMap((_, i) => {
-    const a = Math.floor(i / 2);
-    return [
-      [outer(i), inner(a)],
-      [outer(i), inner(a + 1)],
-    ] as [number, number][];
-  }),
+  // Queso runs every tool.
+  ...TOOL_POINTS.map((_, i) => [0, T0 + i] as [number, number]),
+  // Each tool delivers its outcome.
+  ...TOOL_POINTS.map((t, i) => [T0 + i, O0 + OUTCOMES.findIndex((o) => o.key === t.tool.outcome)] as [number, number]),
+  // And the tools talk to the ones beside them.
+  ...TOOL_POINTS.map((_, i) => [T0 + i, T0 + ((i + 1) % TOOL_POINTS.length)] as [number, number]),
 ];
+
+/** Where an outcome goes when tapped: its set if it has one, else its tool. */
+const outcomeTarget = (o: Outcome) => {
+  const pack = packFor(o.key);
+  return pack ? `pack:${pack.key}` : productsFor(o.key)[0]?.key;
+};
 
 /** Thermal ramp in the house paints: cool rosso, then orion, then modena. */
 const RAMP: [number, [number, number, number]][] = [
@@ -82,18 +81,19 @@ function heat(v: number, alpha: number) {
 /**
  * The Queso Network, drawn as a heat graph (his call, 2026-12-10).
  *
- * The Queso mark sits in the middle as a dark app icon; every tool sits
- * around it, wired to its neighbours. Moving the cursor across it heats the
- * tools under it, faster movement more heat, and the heat spreads along the
- * wires to the tools next door and cools off: rosso, orion, modena. Left
- * alone it lights a tool every so often, so it never sits still. Tapping a
- * tool opens it.
+ * The Queso mark sits in the middle as a dark app icon, the tools on a ring
+ * around it, the business outcomes at the ends. Moving the cursor heats what
+ * is under it, faster movement more heat, and the heat runs along the wires,
+ * tool to outcome, and cools off: rosso, orion, modena. Left alone it lights
+ * a tool every so often, so it never sits still. Tapping a tool opens it;
+ * tapping an outcome opens its set.
  */
 export default function NetworkMap() {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const glow = useRef<HTMLDivElement>(null);
-  const labels = useRef<(HTMLSpanElement | null)[]>([]);
+  const toolLabels = useRef<(HTMLSpanElement | null)[]>([]);
+  const outcomeLabels = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
     const el = box.current;
@@ -153,7 +153,7 @@ export default function NetworkMap() {
 
       // Left alone, a tool lights up now and then.
       if (now > nextAuto && now - cur.last > 1800) {
-        const i = 1 + Math.floor(Math.random() * TOOLS.length);
+        const i = T0 + Math.floor(Math.random() * TOOL_POINTS.length);
         h[i] = Math.min(1.4, h[i] + 1);
         nextAuto = now + 1700 + Math.random() * 900;
       }
@@ -175,7 +175,7 @@ export default function NetworkMap() {
       // Faint rings, so the shape is there before anything is warm.
       ctx.lineWidth = 1;
       ctx.strokeStyle = withAlpha(ink, 0.06);
-      for (const r of [R_IN, R_OUT]) {
+      for (const r of [R_TOOL, R_OUTCOME]) {
         ctx.beginPath();
         ctx.arc(size / 2, size / 2, (r / 100) * size, 0, Math.PI * 2);
         ctx.stroke();
@@ -214,11 +214,14 @@ export default function NetworkMap() {
         }
       }
 
-      // Tools: a glow by heat, then the dot.
+      // Tools and outcomes: a glow by heat, then the dot.
+      let hottest = -1;
       for (let i = 1; i < POINTS.length; i++) {
         const x = px(i), y = py(i), v = h[i];
+        const tool = isTool(i);
+        if (tool && (hottest < 0 || v > h[hottest])) hottest = i;
         if (v > 0.03) {
-          const r = 8 + Math.min(1.3, v) * 34;
+          const r = (tool ? 8 : 12) + Math.min(1.3, v) * (tool ? 30 : 40);
           const g = ctx.createRadialGradient(x, y, 0, x, y, r);
           g.addColorStop(0, heat(v, Math.min(0.55, v * 0.6)));
           g.addColorStop(1, heat(v, 0));
@@ -228,11 +231,11 @@ export default function NetworkMap() {
         // The dot fades from the plain ring to the heat colour as it warms.
         const k = Math.min(1, v * 1.4);
         ctx.beginPath();
-        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.arc(x, y, tool ? 4.5 : 7, 0, Math.PI * 2);
         ctx.fillStyle = ground;
         ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = withAlpha(ink, 0.3 * (1 - k));
+        ctx.lineWidth = tool ? 1.5 : 2;
+        ctx.strokeStyle = withAlpha(ink, (tool ? 0.35 : 0.45) * (1 - k));
         ctx.stroke();
         if (k > 0.02) {
           ctx.fillStyle = heat(v, k);
@@ -240,9 +243,18 @@ export default function NetworkMap() {
           ctx.strokeStyle = heat(v, k);
           ctx.stroke();
         }
+        if (!tool) {
+          const label = outcomeLabels.current[i - O0];
+          if (label) label.style.opacity = String(0.6 + 0.4 * Math.min(1, v * 1.6));
+        }
+      }
 
-        const label = labels.current[i - 1];
-        if (label) label.style.opacity = String(0.5 + 0.5 * Math.min(1, v * 1.6));
+      // Only the hottest tool says its name, so the names never pile up.
+      for (let j = 0; j < TOOL_POINTS.length; j++) {
+        const label = toolLabels.current[j];
+        if (!label) continue;
+        const v = h[T0 + j];
+        label.style.opacity = T0 + j === hottest && v > 0.3 ? String(Math.min(1, (v - 0.3) * 3)) : "0";
       }
 
       if (glow.current) glow.current.style.opacity = String(0.3 + 0.5 * Math.min(1, h[0]));
@@ -329,25 +341,51 @@ export default function NetworkMap() {
         </div>
       </div>
 
-      {/* The tools: an invisible hit area on each dot, and its label. */}
-      {TOOLS.map((n, i) => (
+      {/* The tools: an invisible hit area on each dot; the name shows when it is hot or hovered. */}
+      {TOOL_POINTS.map((n, i) => (
         <button
           key={n.tool.key}
           type="button"
           onClick={() => openGetStarted(n.tool.key, "home")}
           aria-label={n.tool.name}
-          className="group absolute h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="group absolute z-10 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ left: `${n.x}%`, top: `${n.y}%` }}
         >
           <span
             ref={(s) => {
-              labels.current[i] = s;
+              toolLabels.current[i] = s;
             }}
             aria-hidden
-            style={{ opacity: 0.5 }}
-            className={`absolute w-max [text-shadow:0_0_3px_#EFF1F4,0_0_6px_#EFF1F4,0_0_10px_#EFF1F4] dark:[text-shadow:0_0_3px_#0B0D12,0_0_6px_#0B0D12,0_0_10px_#0B0D12] max-w-[6.5rem] text-[12px] font-light leading-tight transition-[font-weight] group-hover:!opacity-100 sm:max-w-[9rem] sm:text-[15px] ${LABEL[n.side]}`}
+            style={{ opacity: 0 }}
+            className={`pointer-events-none absolute w-max max-w-[7rem] text-[12px] font-normal leading-tight group-hover:!opacity-100 sm:max-w-[9rem] sm:text-[14px] ${HALO} ${LABEL[n.side]}`}
           >
             {n.tool.name}
+          </span>
+        </button>
+      ))}
+
+      {/* The outcomes: always named, brighter as the heat reaches them. */}
+      {OUTCOME_POINTS.map((n, i) => (
+        <button
+          key={n.outcome.key}
+          type="button"
+          onClick={() => {
+            const target = outcomeTarget(n.outcome);
+            if (target) openGetStarted(target, "home");
+          }}
+          aria-label={n.outcome.label}
+          className="group absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ left: `${n.x}%`, top: `${n.y}%` }}
+        >
+          <span
+            ref={(s) => {
+              outcomeLabels.current[i] = s;
+            }}
+            aria-hidden
+            style={{ opacity: 0.6 }}
+            className={`absolute w-max max-w-[6rem] text-[12px] font-normal leading-tight tracking-tight group-hover:!opacity-100 sm:max-w-[9.5rem] sm:text-[16px] ${HALO} ${LABEL[n.side]}`}
+          >
+            {n.outcome.label}
           </span>
         </button>
       ))}
@@ -355,9 +393,10 @@ export default function NetworkMap() {
   );
 }
 
+const HALO =
+  "[text-shadow:0_0_3px_#EFF1F4,0_0_6px_#EFF1F4,0_0_10px_#EFF1F4] dark:[text-shadow:0_0_3px_#0B0D12,0_0_6px_#0B0D12,0_0_10px_#0B0D12]";
+
 const LABEL: Record<Side, string> = {
   top: "bottom-full left-1/2 mb-1 -translate-x-1/2 text-center",
   bottom: "top-full left-1/2 mt-1 -translate-x-1/2 text-center",
-  right: "left-full top-1/2 ml-1.5 -translate-y-1/2 text-left",
-  left: "right-full top-1/2 mr-1.5 -translate-y-1/2 text-right",
 };

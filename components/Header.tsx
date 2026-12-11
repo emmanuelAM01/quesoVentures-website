@@ -106,23 +106,22 @@ export default function Header() {
   return (
     <header
       className={[
-        "sticky top-0 z-50 w-full px-3 sm:px-4 transition-all duration-200",
+        "sticky top-0 z-50 w-full pt-3 px-3 sm:pt-4 sm:px-4 transition-all duration-200",
         // The open menu is on the page ground, so the bar follows it.
         // Always the dark pill (his call, 2026-12-10: no white bar), over light pages too.
         !mobileOpen ? "dark" : "",
       ].join(" ")}
     >
       <div className="container mx-auto">
-        {/* Hangs from the top edge, bottom corners rounded: no gap above it for
-            the page to show through as a stripe (his call, 2026-12-10). */}
-        <div className="relative rounded-b-[1.75rem]">
+        {/* A floating pill with a soft drop shadow (his call, 2026-12-10). */}
+        <div className="relative rounded-full shadow-[0_18px_40px_-18px_rgba(11,13,18,0.55)]">
           {/* The underglow: the house beam, blurred, just under the bar. */}
           <div aria-hidden className="navbar-glow pointer-events-none absolute inset-x-[28%] -bottom-1 h-2 rounded-full opacity-70 blur-md" />
-          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-b-[1.75rem]">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
             <div className="absolute inset-0 bg-headerLight backdrop-blur-md dark:bg-headerDark" />
           </div>
           <div
-            className={`pointer-events-none absolute inset-0 rounded-b-[1.75rem] ring-1 transition-all duration-200 ${
+            className={`pointer-events-none absolute inset-0 rounded-full ring-1 transition-all duration-200 ${
               scrolled
                 ? "shadow-md shadow-black/5 ring-lightBorder/90 dark:shadow-black/20 dark:ring-darkBorder/90"
                 : "shadow-sm shadow-black/5 ring-lightBorder/60 dark:shadow-black/10 dark:ring-darkBorder/60"

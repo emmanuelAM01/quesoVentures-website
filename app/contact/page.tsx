@@ -77,7 +77,7 @@ export default function ContactPage() {
 
           The block is shorter than a viewport, so pinning it to the top left a
           field of cream under it and pushed the headline up under the sticky
-          header. min-h is the viewport minus the bar's 64px, so the whole thing
+          header. min-h is the viewport minus the bar's 80px, so the whole thing
           sits in the middle of the space it actually has, and py-24 keeps it
           clear of the bar on a short screen where the content wins.
         */}
@@ -88,7 +88,7 @@ export default function ContactPage() {
           with nothing around it. On a phone the ask comes first and the form
           follows.
         */}
-        <section className="-mt-16 grid lg:min-h-[100svh] lg:grid-cols-2">
+        <section className="-mt-[76px] sm:-mt-20 grid lg:min-h-[100svh] lg:grid-cols-2">
           <div
             data-dark-section
             className="relative flex min-h-[70svh] items-end overflow-hidden lg:min-h-0"

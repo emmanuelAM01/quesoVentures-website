@@ -71,6 +71,14 @@ export default function LavaLamp({
           animationDelay: "-7s",
         }}
       />
+      {/* Light mode only: warm the top right, which the three blobs never
+          reach, so the strip behind the floating bar is never plain white. */}
+      {themed && (
+        <div
+          className="queso-blob absolute -right-1/4 -top-1/3 h-[55vmax] w-[55vmax] rounded-full opacity-60 dark:hidden"
+          style={{ backgroundColor: PAINT.gialloOrion.hex, animation: "queso-drift 24s ease-in-out infinite", animationDelay: "-11s" }}
+        />
+      )}
       {overlay ? (
         <>
           {/* Gradient rather than a flat wash: heaviest where the type sits,

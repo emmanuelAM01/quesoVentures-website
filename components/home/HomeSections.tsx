@@ -23,7 +23,7 @@ import type { ReportCard } from "lib/reportCard";
 /** What this is, in one line, and the one way in. The phone beside it is the picture. */
 export function CompanyHero() {
   return (
-    <section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden bg-lightBG pt-16 dark:bg-[#0B0D12]">
+    <section className="relative -mt-[76px] sm:-mt-20 flex min-h-[100svh] items-center overflow-hidden bg-lightBG pt-[76px] sm:pt-20 dark:bg-[#0B0D12]">
       <LavaLamp scrim={0.55} themed />
       <div className="container relative mx-auto px-4 pb-20 pt-16 sm:pt-24">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
