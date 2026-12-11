@@ -63,7 +63,6 @@ export function StartFree() {
             <div className="mt-10">
               <SignUpButton from="get_started" label={n.button} />
             </div>
-            <p className="mt-5 text-base font-light text-lightTextMuted dark:text-darkTextMuted">{n.smallPrint}</p>
           </Reveal>
 
           <NetworkMap />

@@ -20,7 +20,7 @@ export const PRICES = {
 
 export const HOME = {
   /** The browser tab and Google's blue link. */
-  title: "Queso Ventures | AI for Small Businesses, from Houston, TX",
+  title: "Queso Ventures | AI for Small Businesses, started in Houston, TX",
   /** Google's grey line under the title. */
   description:
     "AI that runs the busy work, so you can run the business. Answer every call, bring regulars back, get found on Google and in AI answers. Start free.",
@@ -39,16 +39,25 @@ export const HOME = {
    * one per trade. Mostly trades, plus a few for fun.
    */
   sampleBusinesses: [
-    "Bob's Roofing",
+    "Rob's Roofing",
+    "Guyy Floors",
+    "Rip Stars",
+    "Duke's Carpet and Restoration",
     "Lone Star Plumbing",
     "Westside Auto",
     "Fresh Fade Barbershop",
     "Bayou City Electric",
-    "Madame Rosa Psychic",
+    "City Center Psychic",
     "Gulf Coast AC & Heating",
-    "Glazed Donut Co",
+    "Snowman Donuts",
     "Big Tex Wraps",
-    "Taco Loco Truck",
+    "Too Spicy Taco Truck",
+    "Advanced RV",
+    "8th Ave Dentist",
+    "Smart Kids Daycare",
+    "Elite Events Venue",
+    "ECU HVAC"
+
   ],
 
   /** Right under the hero. The tool names scrolling beside it come from components/catalog.ts. */
@@ -62,16 +71,16 @@ export const HOME = {
 
   /** The banner under Start for free. Goes to the catalog page. */
   catalogBanner: {
-    line: "Heard of us before and know what you want?",
+    line: "Want to go shopping?",
     link: "Visit the catalog",
   },
 
   /** The proof: the Report Card's numbers, live. */
   reportCard: {
-    title: "Here is the report card I'm actually proud to show.",
-    subtitle: "Since you are probably wondering, here is some data.",
+    title: "A report card I'm willing to show.",
+    subtitle: "The proof is in the numbers.",
     /** Small line above the numbers. Only shows when there are numbers. */
-    note: "The average Queso Ventures website client.",
+    note: "Let's talk websites first.",
     reportLink: "The full Report Card",
   },
 
@@ -101,25 +110,25 @@ export const CATALOG = {
   toolButton: "See it",
   /** The last card. */
   notListed: {
-    heading: "Not on the list?",
-    line: "Tell me what eats your week. If it can be built, I build it.",
-    button: "Tell me",
+    heading: "Not on the list yet?",
+    line: "Ever found yourself doing a task on autopilot at work?",
+    button: "If so, tell me",
   },
 
   /** The band under the tools. */
   plan: {
     /** Centred on top of the card. */
-    lead: "Or all of it.",
+    lead: "The Most Popular",
     name: "The Queso Plan.",
     perMonth: "/ month",
     points: [
-      "Your website, built for you.",
-      "Queso SEO, so you show up on Google, on Maps and in AI answers.",
-      "Website Chat, answering your customers day and night.",
-      "Queso Organizer, every customer and job in one place.",
-      "AI replies on every form.",
+      "A website that is built to work for you (no templates)",
+      "Queso SEO, so you show up on Google and on AI (basically everywhere online).",
+      "Personalized AI, tailored to your business, to answer all your customer's questions online.",
+      "Queso Organizer, a place to organize everything.",
+      "Suggested AI replies for every customer inquiry.",
     ],
-    smallPrint: `No contract. If you stop the plan, keep your website up for $${PRICES.hosting} a month, or $${PRICES.quesoSeo} with Queso SEO.`,
-    button: "Start with the plan",
+    smallPrint: `No contract. If you stop the plan, keep your website up for small monthly fee.`,
+    button: "Start with The Queso Plan",
   },
 };
