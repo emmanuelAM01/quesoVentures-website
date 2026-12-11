@@ -26,16 +26,6 @@ import { productByKey } from "components/catalog";
  * are.
  */
 
-/** Made up, one per trade, so the reel reads as "a business like yours". */
-const NAMES = [
-  "Bob's Roofing",
-  "Glazed Donut Co",
-  "Westside Auto",
-  "Luxe Med Spa",
-  "Big Tex Wraps",
-  "Taco Loco Truck",
-  "Liberty Bail Bonds",
-];
 
 /** What the shelf says once it is working. Keys are catalog product keys. */
 const PINGS: { key: string; text: string }[] = [
@@ -95,9 +85,10 @@ function useClock() {
   return now;
 }
 
-export default function HeroSearch() {
+/** The names come from copy/home.ts (sampleBusinesses): made up, one per trade. */
+export default function HeroSearch({ names }: { names: string[] }) {
   const clock = useClock();
-  const s = useBusinessSearch({ queries: NAMES, from: "home", holdMs: 3200 });
+  const s = useBusinessSearch({ queries: names, from: "home", holdMs: 3200 });
   const count = usePings(true);
   const named = s.chosen?.name ?? s.entered;
 

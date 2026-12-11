@@ -129,10 +129,14 @@ export const PRODUCTS: Product[] = [
   {
     key: "website",
     slug: "website",
-    name: "Website",
+    name: "Queso Websites",
     outcome: "found",
     built: true,
-    list: 500,
+    // Queso Websites: the website, with Queso SEO built in (2026-12-10). One
+    // name, the same one on every Stripe receipt. The Queso Essentials is this
+    // plus $200 for everything else. Bought in the portal, after a free
+    // account, with the same onboarding as the plan.
+    list: 300,
     client: null,
     terms: "No setup fee. Month to month, no minimum.",
     accent: "#0690FF",
@@ -173,7 +177,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         q: "What does it cost?",
-        a: "$500 a month for the website, getting you found on Google and in AI answers, and the tools I build for your business. No setup fee.",
+        a: "$300 a month for the website and getting you found on Google and in AI answers.",
       },
       {
         q: "How does this start?",
@@ -464,9 +468,11 @@ export const PRODUCTS: Product[] = [
     name: "Forms",
     outcome: "organized",
     built: true,
-    list: 20,
+    // Free with every account since 2026-12-10 (portal sign-up); clientNote is
+    // what the catalog shows where the price would be.
+    list: null,
     client: null,
-    clientNote: "Included for Queso clients",
+    clientNote: "Free",
     accent: "#7DC23B",
     demo: "forms",
     line: "A form and a QR code. Every answer lands in your email.",
@@ -685,16 +691,15 @@ export const PACKS: Pack[] = [
 ];
 
 /**
- * The tools that keep a page of their own. Everything else opens in the Get
- * Started panel, where the tool, its price and the way to get it are one
- * screen.
+ * No tool has a page of its own on the site anymore (his call, 2026-12-10):
+ * every tool opens in the Get Started panel, and nothing links to a tool page.
  *
- * The Website is the one you can try on the spot. The Queso Revenue System
- * page is what Plaid reviews, and the Customer Loyalty page is what Telnyx
- * reviews for the text program: neither moves or changes without checking
- * with them first.
+ * These two pages still exist, unlinked, only because outside reviewers use
+ * them: the Queso Revenue System page is what Plaid reviews, and the Customer
+ * Loyalty page is what Telnyx reviews for the text program. Neither moves,
+ * changes or goes away without checking with them first.
  */
-export const FULL_PAGE = new Set(["website", "queso-revenue-system", "customer-loyalty"]);
+export const FULL_PAGE = new Set(["queso-revenue-system", "customer-loyalty"]);
 export const hasFullPage = (p: { slug: string }) => FULL_PAGE.has(p.slug);
 
 export const outcomeBy = (key: OutcomeKey) => OUTCOMES.find((o) => o.key === key)!;

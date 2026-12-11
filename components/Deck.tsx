@@ -208,7 +208,7 @@ export default function Deck({
       // A screen for the first card and most of one more for each after it.
       style={pinned ? { height: `calc(100vh + ${(n - 1) * 70}vh)` } : undefined}
     >
-      <div className={pinned ? "sticky top-0 flex h-screen items-center pt-[76px]" : ""}>
+      <div className={pinned ? "sticky top-0 flex h-screen items-center pt-16" : ""}>
         <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,5fr),minmax(0,7fr)] lg:gap-10 xl:gap-16">
           <div>
             {children}

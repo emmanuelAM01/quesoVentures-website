@@ -22,7 +22,7 @@ export default function NotFoundContent() {
   return (
     <div className="flex flex-col min-h-screen bg-lightBG dark:bg-darkBG">
       <main>
-        <section data-dark-section className="relative -mt-[76px] flex min-h-[100svh] items-end overflow-hidden">
+        <section data-dark-section className="relative -mt-[76px] sm:-mt-20 flex min-h-[100svh] items-end overflow-hidden">
           <LavaLamp scrim={0.45} />
           <div
             className={`relative w-full transition-all duration-700 ease-out ${

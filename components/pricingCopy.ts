@@ -22,7 +22,7 @@
  * onboarding, and a landing page that leads with the rules loses the reader
  * before the rules matter.
  *
- * Checked against packages/billing/src/{terms,status}.ts on 2026-08-31.
+ * Checked against packages/billing/src/{terms,status}.ts on 2026-12-10 (terms v3).
  */
 export const PRICING = {
   monthly: 500,
@@ -39,8 +39,8 @@ export const PRICING = {
   pauseDays: 5,
   /** HOSTING_ONLY_PRICE: keeping the site up after the plan ends. Also in copy/home.ts PRICES. */
   hostingOnly: "$50",
-  /** QUESO_SEO_PRICE: keeping the site up and worked on after the plan ends. */
-  quesoSeo: "$200",
+  /** QUESO_SEO_PRICE: keeping the site up and worked on after the plan ends, which is Queso Websites. */
+  quesoSeo: "$300",
 } as const;
 
 /**
@@ -86,7 +86,7 @@ export const PRICING_FAQ = {
  */
 export const MONTHLY_PLAN_OFFER = {
   "@type": "Offer" as const,
-  name: "The Queso Plan",
+  name: "The Queso Essentials",
   availability: "https://schema.org/InStock",
   priceCurrency: "USD",
   price: String(PRICING.monthly),

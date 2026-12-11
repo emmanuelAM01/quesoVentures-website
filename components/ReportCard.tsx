@@ -200,7 +200,7 @@ function Body({ card, initialSlug }: { card: ReportCard | null; initialSlug: str
   const layers = LAYERS.filter((l) => group?.metrics[l.key]);
 
   return (
-    <section data-dark-section className="relative -mt-[76px] overflow-hidden min-h-[100svh]">
+    <section data-dark-section className="relative -mt-[76px] sm:-mt-20 overflow-hidden min-h-[100svh]">
       <LavaLamp scrim={0.72} />
       <div className="relative container mx-auto px-4 pt-36 lg:pt-40 pb-20 lg:pb-28">
         <div className="mx-auto max-w-6xl">

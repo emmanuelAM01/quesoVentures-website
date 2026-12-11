@@ -49,9 +49,10 @@ const nextConfig = {
       2026-11: the Tools page folded into the home page, which deals every
       tool as you scroll and opens each one in the Get Started panel. A tool
       without a page of its own redirects to the home page with that tool
-      open (app/page.tsx reads ?tool=). Website, Queso Revenue System and
-      Customer Loyalty keep their pages and are not in this list; keep it in
-      step with FULL_PAGE in components/catalog.ts.
+      open (app/page.tsx reads ?tool=). Queso Revenue System and Customer
+      Loyalty keep unlinked pages for Plaid and Telnyx and are not in this
+      list (see FULL_PAGE in components/catalog.ts). The Website page is gone
+      (his call, 2026-12-10); /tools/website is a plain 404.
     */
     const panelTools = [
       "inbound-calls",
@@ -67,12 +68,11 @@ const nextConfig = {
       "deliveries",
     ];
     return [
-      { source: "/tools", destination: "/#tools", permanent: true },
-      { source: `/tools/:slug(${panelTools.join("|")})`, destination: "/?tool=:slug#tools", permanent: true },
-      { source: "/studios", destination: "/#tools", permanent: true },
+      { source: `/tools/:slug(${panelTools.join("|")})`, destination: "/tools?tool=:slug", permanent: true },
+      { source: "/studios", destination: "/tools", permanent: true },
       { source: "/studios/qrs", destination: "/tools/queso-revenue-system", permanent: true },
-      { source: "/services", destination: "/tools/website", permanent: true },
-      ...suburbs.map((s) => ({ source: `/web-design-${s}-tx`, destination: "/tools/website", permanent: true })),
+      { source: "/services", destination: "/tools?tool=website", permanent: true },
+      ...suburbs.map((s) => ({ source: `/web-design-${s}-tx`, destination: "/tools?tool=website", permanent: true })),
       ...Object.entries(trades).map(([page, tab]) => ({
         source: `/${page}`,
         destination: `/report-card?tab=${tab}`,

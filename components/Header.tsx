@@ -29,9 +29,10 @@ import { houseGradient } from "./livery";
 const NO_HEADER = ["/foundCode"];
 
 const NAV = [
-  { href: "/#tools", label: "Tools", dot: true },
+  { href: "/tools", label: "Tools", dot: true },
   { href: "/report-card", label: "Report Card" },
   { href: "/about", label: "About" },
+  { href: "/cohort", label: "Cohort" },
 ] as const;
 
 const navLinkClass =
@@ -46,12 +47,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  // Tools is a place on the home page now ("/#tools"); it is still the
-  // current item on the tool pages that remain.
-  const isCurrent = (href: string) => {
-    const base = href === "/#tools" ? "/tools" : href;
-    return pathname === base || (pathname?.startsWith(`${base}/`) ?? false);
-  };
+  // Tools is the catalog page (/tools) and every tool page under it.
+  const isCurrent = (href: string) => pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
 
   // Light or dark by what is under the bar, and a firmer edge once scrolled.
   useEffect(() => {
@@ -110,15 +107,18 @@ export default function Header() {
   return (
     <header
       className={[
-        "sticky top-0 z-50 w-full pt-3 px-3 sm:px-4 transition-all duration-200",
+        "sticky top-0 z-50 w-full pt-3 px-3 sm:pt-4 sm:px-4 transition-all duration-200",
         // The open menu is on the page ground, so the bar follows it.
-        overDark && !mobileOpen ? "dark" : "",
+        // Always the dark pill (his call, 2026-12-10: no white bar), over light pages too.
+        !mobileOpen ? "dark" : "",
       ].join(" ")}
     >
       <div className="container mx-auto">
-        <div className="relative rounded-full">
+        {/* A floating pill with a soft drop shadow (his call, 2026-12-10). */}
+        <div className="relative rounded-full shadow-[0_18px_40px_-18px_rgba(11,13,18,0.55)]">
+          {/* The underglow: the house beam, blurred, just under the bar. */}
+          <div aria-hidden className="navbar-glow pointer-events-none absolute inset-x-[28%] -bottom-1 h-2 rounded-full opacity-70 blur-md" />
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
-            <div className="navbar-glow absolute inset-x-0 -top-4 h-10 opacity-30 blur-xl dark:opacity-15" />
             <div className="absolute inset-0 bg-headerLight backdrop-blur-md dark:bg-headerDark" />
           </div>
           <div
