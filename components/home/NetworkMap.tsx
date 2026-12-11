@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import QuesoMark from "components/QuesoMark";
 import { openGetStarted } from "components/GetStarted";
 import { OUTCOMES, packFor, productsFor, type Outcome, type Product } from "components/catalog";
@@ -8,14 +8,14 @@ import { OUTCOMES, packFor, productsFor, type Outcome, type Product } from "comp
 /*
  * The layout tells the story (his call, 2026-12-10): Queso in the middle,
  * the tools on a ring around it, and the business outcomes at the ends. Every
- * tool is wired to the centre and to the outcome it delivers, and to the
- * tools beside it, so heat from one tool runs out to "Get people calling".
+ * tool is wired to the centre and to the outcome it delivers, nothing else,
+ * so it reads as a clean tree and heat from a tool runs out to its outcome.
  *
  * Outcomes sit evenly around the outside, starting at the top. Each one's
  * tools fan out on the inner ring around its angle.
  */
-const R_TOOL = 24;
-const R_OUTCOME = 37;
+const R_TOOL = 22;
+const R_OUTCOME = 39;
 const FAN = (14 * Math.PI) / 180; // between two tools of the same outcome
 
 type Side = "top" | "bottom";
@@ -50,8 +50,6 @@ const EDGES: [number, number][] = [
   ...TOOL_POINTS.map((_, i) => [0, T0 + i] as [number, number]),
   // Each tool delivers its outcome.
   ...TOOL_POINTS.map((t, i) => [T0 + i, O0 + OUTCOMES.findIndex((o) => o.key === t.tool.outcome)] as [number, number]),
-  // And the tools talk to the ones beside them.
-  ...TOOL_POINTS.map((_, i) => [T0 + i, T0 + ((i + 1) % TOOL_POINTS.length)] as [number, number]),
 ];
 
 /** Where an outcome goes when tapped: its set if it has one, else its tool. */
@@ -161,7 +159,7 @@ export default function NetworkMap() {
       // Heat flows along the wires, then everything cools a little.
       for (let pass = 0; pass < 1; pass++) {
         for (const [a, b] of EDGES) {
-          const f = 0.009 * (h[a] - h[b]);
+          const f = 0.014 * (h[a] - h[b]);
           h[a] -= f;
           h[b] += f;
         }
@@ -171,15 +169,6 @@ export default function NetworkMap() {
 
     const draw = () => {
       ctx.clearRect(0, 0, size, size);
-
-      // Faint rings, so the shape is there before anything is warm.
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = withAlpha(ink, 0.06);
-      for (const r of [R_TOOL, R_OUTCOME]) {
-        ctx.beginPath();
-        ctx.arc(size / 2, size / 2, (r / 100) * size, 0, Math.PI * 2);
-        ctx.stroke();
-      }
 
       // The cursor's own warmth.
       if (cur.heat > 0.02 && cur.x >= 0) {
@@ -195,7 +184,7 @@ export default function NetworkMap() {
       for (const [a, b] of EDGES) {
         const x1 = px(a), y1 = py(a), x2 = px(b), y2 = py(b);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = withAlpha(ink, 0.12);
+        ctx.strokeStyle = withAlpha(ink, 0.1);
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
@@ -325,7 +314,10 @@ export default function NetworkMap() {
   }, []);
 
   return (
-    <div ref={box} className="relative mx-auto aspect-square w-full max-w-[560px] touch-pan-y text-lightText dark:text-darkText">
+    <>
+    {/* Phones get the plain version (his call, 2026-12-10): the map is for a mouse. */}
+    <NetworkList />
+    <div ref={box} className="relative mx-auto hidden aspect-square w-full max-w-[600px] text-lightText md:block dark:text-darkText">
       <canvas ref={canvas} aria-hidden className="absolute inset-0" />
 
       {/* The centre: the mark as an app icon on a warm glow that rises with the heat. */}
@@ -389,6 +381,67 @@ export default function NetworkMap() {
           </span>
         </button>
       ))}
+    </div>
+    </>
+  );
+}
+
+/**
+ * The phone version: the Queso mark on top of a thin spine, one row per
+ * outcome with its tools under it. One row at a time lights up, the way a
+ * tool lights up on the map. Tapping a row opens its set.
+ */
+function NetworkList() {
+  const [on, setOn] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setOn((i) => (i + 1) % OUTCOMES.length), 1800);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="relative md:hidden">
+      <span aria-hidden className="absolute bottom-6 left-[23px] top-12 w-px bg-lightText/15 dark:bg-darkText/15" />
+      <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-[#0B0D12] text-white shadow-[0_14px_30px_-14px_rgba(15,26,42,0.6)] ring-1 ring-white/10">
+        <QuesoMark active className="h-7 w-7" title="Queso Ventures" />
+      </div>
+      <ul className="mt-4 space-y-1">
+        {OUTCOMES.map((o, i) => {
+          const lit = i === on;
+          return (
+            <li key={o.key}>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = outcomeTarget(o);
+                  if (target) openGetStarted(target, "home");
+                }}
+                className="flex w-full items-start gap-4 rounded-2xl py-3 pl-[17px] pr-3 text-left"
+              >
+                <span className="relative mt-[7px] grid h-3 w-3 shrink-0 place-items-center">
+                  {lit && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#D40000]/40" />}
+                  <span
+                    className={`relative h-3 w-3 rounded-full border-2 transition-all duration-500 ${
+                      lit
+                        ? "border-transparent shadow-[0_0_12px_rgba(254,167,0,0.7)]"
+                        : "border-lightText/30 bg-lightBG dark:border-darkText/30 dark:bg-darkBG"
+                    }`}
+                    style={lit ? { backgroundImage: "linear-gradient(135deg, #D40000, #FEA700)" } : undefined}
+                  />
+                </span>
+                <span className={`transition-opacity duration-500 ${lit ? "opacity-100" : "opacity-60"}`}>
+                  <span className="block text-lg font-normal leading-snug text-lightText dark:text-darkText">{o.label}</span>
+                  <span className="mt-0.5 block text-sm font-light text-lightTextMuted dark:text-darkTextMuted">
+                    {productsFor(o.key)
+                      .map((t) => t.name)
+                      .join(", ")}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

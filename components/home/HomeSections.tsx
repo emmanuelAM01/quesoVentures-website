@@ -55,7 +55,7 @@ export function StartFree() {
   return (
     <>
       <section id="start" className="scroll-mt-20 container mx-auto px-4 py-24 sm:py-32">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[0.9fr_1.2fr]">
           <Reveal>
             <h2 className="text-5xl font-extralight leading-[1.02] tracking-tight text-balance text-lightText sm:text-6xl dark:text-darkText">{n.heading}</h2>
             <span aria-hidden className="mt-8 block h-1 w-24 rounded-full" style={{ backgroundImage: houseGradient() }} />
